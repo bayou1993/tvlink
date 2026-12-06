@@ -324,7 +324,7 @@ fun TvInsetTextField(
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
             textStyle = androidx.compose.ui.text.TextStyle(color = fg, fontSize = fontSize),
             cursorBrush = androidx.compose.ui.graphics.SolidColor(fg),
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxWidth(),
             decorationBox = { inner ->
                 if (value.isEmpty()) {
                     Box {

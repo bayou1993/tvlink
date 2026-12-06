@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Usb
+import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material.icons.rounded.Wifi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -73,6 +75,7 @@ fun ConnectScreen(onGoto: (TvTab) -> Unit = {}) {
     val usbDevices by adb.usbDevices.collectAsState()
     val connected by adb.connected.collectAsState()
     val scanning by adb.scanning.collectAsState()
+    val netDevices = devices.filter { it.transport == TransportKind.NETWORK }
 
     var connMode by remember { mutableStateOf(ConnMode.WIFI) }
     var ip by remember {
@@ -83,12 +86,12 @@ fun ConnectScreen(onGoto: (TvTab) -> Unit = {}) {
     }
     var port by remember { mutableStateOf("5555") }
     var showBrandSheet by remember { mutableStateOf(false) }
+    var brandSheetInitial by remember { mutableStateOf<String?>(null) }
     val brands = remember { TvLink.brands.brands }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 2.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -136,6 +139,7 @@ fun ConnectScreen(onGoto: (TvTab) -> Unit = {}) {
                             onClick = {
                                 TvLink.scope.launch {
                                     val p = port.toIntOrNull() ?: 5555
+                                    android.util.Log.w("tvlink", "connect tap $ip:$p")
                                     TvLink.prefs.lastNetworkTarget = "$ip:$p"
                                     val dev = adb.connectNetwork(ip, p)
                                     TvToasts.show(
@@ -150,30 +154,6 @@ fun ConnectScreen(onGoto: (TvTab) -> Unit = {}) {
                         ) {
                             Text("连接", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = tvAnimColor(t.accent, "cc-conn"))
                         }
-                    }
-                    val netDevices = devices.filter { it.transport == TransportKind.NETWORK }
-                    if (scanning && netDevices.isEmpty()) {
-                        Spacer(Modifier.height(10.dp))
-                        InsetHint("正在并发扫描 ${ip.substringBeforeLast(".")}.1~254:5555 …")
-                    }
-                    netDevices.forEach { dev ->
-                        Spacer(Modifier.height(10.dp))
-                        DeviceRow(
-                            dev = dev,
-                            isCurrent = connected?.id == dev.id,
-                            onConnect = {
-                                TvLink.scope.launch {
-                                    val d = adb.connectDevice(dev)
-                                    TvToasts.show(
-                                        when {
-                                            d?.state == DeviceState.CONNECTED -> "已连接：${d.label}"
-                                            d?.state == DeviceState.UNAUTHORIZED -> "电视待授权：请在电视上确认 RSA 弹窗"
-                                            else -> "连接失败：${dev.id}"
-                                        }
-                                    )
-                                }
-                            },
-                        )
                     }
                 }
                 ConnMode.USB -> {
@@ -227,15 +207,154 @@ fun ConnectScreen(onGoto: (TvTab) -> Unit = {}) {
                 color = tvAnimColor(t.textSecondary, "bk-list"),
             )
             Spacer(Modifier.height(10.dp))
-            TvButton(onClick = { showBrandSheet = true }, modifier = Modifier.fillMaxWidth()) {
+            TvButton(onClick = { TvToasts.show("btn-tap"); showBrandSheet = true }, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Rounded.Description, null, tint = tvAnimColor(t.accent, "bk-btn"), modifier = Modifier.size(14.dp))
                 Text("打开品牌调试指南", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = tvAnimColor(t.accent, "bk-btn-t"))
+            }
+            Spacer(Modifier.height(10.dp))
+            listOf(listOf("小米", "海信", "TCL"), listOf("长虹", "创维", "索尼")).forEach { rowNames ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    rowNames.forEach { name ->
+                        val capId = brands.firstOrNull { it.name.startsWith(name) }?.id
+                        Box(
+                            Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(tvAnimColor(t.accentSoft, "brand-cap"))
+                                .clickable(
+                                    indication = null,
+                                    interactionSource = remember { MutableInteractionSource() },
+                                ) {
+                                    TvToasts.show("cap-tap:$name")
+                                    brandSheetInitial = capId
+                                    showBrandSheet = true
+                                }
+                                .padding(vertical = 10.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(name, fontSize = 10.5.sp, fontWeight = FontWeight.Medium, color = tvAnimColor(t.accent, "brand-cap-t"))
+                        }
+                    }
+                }
+                Spacer(Modifier.height(6.dp))
+            }
+        }
+
+        // ─────────────── 发现的设备（weight 撑满剩余高度，卡内滚动） ───────────────
+        val savedTarget = TvLink.prefs.lastNetworkTarget.orEmpty()
+        val savedIp = savedTarget.substringBefore(":")
+        val savedPort = savedTarget.substringAfter(":", "5555")
+        val savedDev = if (savedIp.isNotBlank() && netDevices.none { it.id.startsWith("$savedIp:") }) {
+            TvDevice(id = savedTarget, transport = TransportKind.NETWORK, label = "已保存 · $savedIp")
+        } else null
+        AdaptiveCard(
+            modifier = Modifier.weight(1f),
+            contentPadding = PaddingValues(16.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("发现的设备", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = tvAnimColor(t.textPrimary, "dl-title"))
+                TvBadge(
+                    when {
+                        scanning -> "扫描中…"
+                        netDevices.isEmpty() -> "等待扫描"
+                        else -> "${netDevices.size} 台在线"
+                    },
+                    tvAnimColor(if (netDevices.isEmpty()) t.textSecondary else t.accent, "dl-badge"),
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                if (savedDev == null && netDevices.isEmpty() && usbDevices.isEmpty()) {
+                    if (scanning) {
+                        InsetHint("正在并发扫描 ${ip.substringBeforeLast(".")}.1~254:5555 …")
+                    } else {
+                        Column(
+                            Modifier.fillMaxSize(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center,
+                        ) {
+                            Icon(Icons.Rounded.Tv, null, tint = tvAnimColor(t.textMuted, "dl-empty-i"), modifier = Modifier.size(40.dp))
+                            Spacer(Modifier.height(10.dp))
+                            Text("点击上方扫描或输入 IP 连接电视", fontSize = 11.sp, color = tvAnimColor(t.textSecondary, "dl-empty-t"))
+                            Spacer(Modifier.height(4.dp))
+                            Text("扫描到的电视会列在这里，点「连接」即可配对", fontSize = 10.sp, color = tvAnimColor(t.textMuted, "dl-empty-s"))
+                        }
+                    }
+                } else {
+                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                        savedDev?.let { saved ->
+                            DeviceRow(
+                                dev = saved,
+                                isCurrent = connected?.id == saved.id,
+                                onConnect = {
+                                    TvLink.scope.launch {
+                                        val d = adb.connectNetwork(savedIp, savedPort.toIntOrNull() ?: 5555)
+                                        TvToasts.show(
+                                            if (d?.state == DeviceState.CONNECTED) "已连接：$savedIp"
+                                            else "连接失败：$savedTarget 不可达"
+                                        )
+                                    }
+                                },
+                            )
+                            Spacer(Modifier.height(10.dp))
+                        }
+                        netDevices.forEach { dev ->
+                            DeviceRow(
+                                dev = dev,
+                                isCurrent = connected?.id == dev.id,
+                                onConnect = {
+                                    TvLink.scope.launch {
+                                        val d = adb.connectDevice(dev)
+                                        TvToasts.show(
+                                            when {
+                                                d?.state == DeviceState.CONNECTED -> "已连接：${dev.label}"
+                                                d?.state == DeviceState.UNAUTHORIZED -> "电视待授权：请在电视上确认 RSA 弹窗"
+                                                else -> "连接失败：${dev.id}"
+                                            }
+                                        )
+                                    }
+                                },
+                            )
+                            Spacer(Modifier.height(10.dp))
+                        }
+                        usbDevices.forEach { usb ->
+                            val id = "usb:${usb.serialNumber ?: usb.deviceName}"
+                            val dev = TvDevice(id = id, transport = TransportKind.USB, label = usb.productName ?: "USB 设备")
+                            DeviceRow(
+                                dev = dev,
+                                isCurrent = connected?.id == id,
+                                onConnect = {
+                                    TvLink.scope.launch {
+                                        if (adb.usbManager?.hasPermission(usb) != true) {
+                                            adb.requestUsbPermission(usb)
+                                            TvToasts.show("请在系统弹窗中允许 USB 访问")
+                                        } else {
+                                            val d = adb.connectUsb(usb)
+                                            TvToasts.show(
+                                                when {
+                                                    d?.state == DeviceState.CONNECTED -> "已连接：${dev.label}"
+                                                    d?.state == DeviceState.UNAUTHORIZED -> "电视待授权：请在电视上确认 RSA 弹窗"
+                                                    else -> "USB 连接失败"
+                                                }
+                                            )
+                                        }
+                                    }
+                                },
+                            )
+                            Spacer(Modifier.height(10.dp))
+                        }
+                    }
+                }
             }
         }
     }
 
     if (showBrandSheet) {
-        BrandKnowledgeSheet(onDismiss = { showBrandSheet = false })
+        BrandKnowledgeSheet(onDismiss = { showBrandSheet = false }, initialExpandedId = brandSheetInitial)
     }
 }
 
@@ -311,11 +430,11 @@ private fun InsetHint(text: String) {
 /** 品牌调试指南：搜索 + 手风琴展开步骤/技巧（数据来自 assets/brand_knowledge.json）。 */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
-fun BrandKnowledgeSheet(onDismiss: () -> Unit) {
+fun BrandKnowledgeSheet(onDismiss: () -> Unit, initialExpandedId: String? = null) {
     val t = LocalTvTokens.current
     val brands = remember { TvLink.brands.brands }
     var query by remember { mutableStateOf("") }
-    var expandedId by remember { mutableStateOf<String?>(null) }
+    var expandedId by remember { mutableStateOf(initialExpandedId) }
     val filtered = remember(query, brands) { TvLink.brands.search(query) }
 
     androidx.compose.material3.ModalBottomSheet(

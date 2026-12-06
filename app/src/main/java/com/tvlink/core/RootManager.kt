@@ -42,6 +42,7 @@ class RootManager(private val context: Context) {
         } else {
             State.Denied
         }
+        android.util.Log.w("tvlink", "root probe=${'$'}next su=${'$'}{r?.exitCode} out=${'$'}{r?.stdout?.take(40)} err=${'$'}{r?.stderr?.take(40)}")
         _state.value = next
         next
     }

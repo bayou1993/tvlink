@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -63,9 +64,11 @@ fun ShareScreen() {
     var smbUser by remember { mutableStateOf(TvLink.prefs.smbUser.orEmpty()) }
     var smbPass by remember { mutableStateOf(TvLink.prefs.smbPass.orEmpty()) }
 
+    Box(Modifier.fillMaxSize()) {
     Column(
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxWidth()
+            .wrapContentHeight(Alignment.CenterVertically)
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 2.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -230,6 +233,8 @@ fun ShareScreen() {
             }
         }
     }
+    }
+
 }
 
 /** 小按钮包装（ShareScreen 内部用，避免重复 TvButton 样板）。 */

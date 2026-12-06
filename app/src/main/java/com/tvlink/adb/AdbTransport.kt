@@ -19,12 +19,35 @@ interface AdbTransport : Closeable {
     fun readFully(buf: ByteArray): Boolean
     /** 读一条完整消息；EOF/超时返回 null。 */
     fun readMessage(): AdbMessage?
+    /** 收到对端 STLS 时升级到 TLS；返回 true 表示已升级（首条消息已入队）。 */
+    fun upgradeToTls(): Boolean = false
 }
 
-/** 网络传输：阻塞 socket，soTimeout 由连接方设置。 */
-class SocketTransport(private val socket: Socket) : AdbTransport {
-    private val input = DataInputStream(socket.getInputStream().buffered())
-    private val output = socket.getOutputStream()
+/** 网络传输：阻塞 socket，soTimeout 由连接方设置；MiTV adbd 会先回 STLS，需 TLS 升级。 */
+class SocketTransport(private val socket: Socket, private val host: String, private val port: Int) : AdbTransport {
+    private var input: DataInputStream = DataInputStream(socket.getInputStream().buffered())
+    private var output: java.io.OutputStream = socket.getOutputStream()
+    private var pending: AdbMessage? = null
+    private var upgraded = false
+
+    override fun upgradeToTls(): Boolean {
+        if (upgraded) return true
+        output.write(AdbProto.encode(AdbProto.STLS, 0x01000000, 0, ByteArray(0)))
+        output.flush()
+        val ctx = javax.net.ssl.SSLContext.getInstance("TLS")
+        ctx.init(null, arrayOf(object : javax.net.ssl.X509TrustManager {
+            override fun checkClientTrusted(c: Array<java.security.cert.X509Certificate>?, a: String?) {}
+            override fun checkServerTrusted(c: Array<java.security.cert.X509Certificate>?, a: String?) {}
+            override fun getAcceptedIssuers(): Array<java.security.cert.X509Certificate> = arrayOf()
+        }), null)
+        val ssl = ctx.socketFactory.createSocket(socket, host, port, true) as javax.net.ssl.SSLSocket
+        ssl.soTimeout = 800
+        ssl.startHandshake()
+        input = DataInputStream(ssl.inputStream.buffered())
+        output = ssl.outputStream
+        upgraded = true
+        return true
+    }
 
     override val timeoutAware: Boolean = true
 
@@ -47,11 +70,20 @@ class SocketTransport(private val socket: Socket) : AdbTransport {
         }
     }
 
-    override fun readMessage(): AdbMessage? = AdbProto.readMessage(input)
+    override fun readMessage(): AdbMessage? = pending?.also { pending = null } ?: AdbProto.readMessage(input)
 
     override fun close() {
         runCatching { socket.close() }
     }
+}
+
+/** TCP 打开；STLS/TLS 升级由 SocketTransport.upgradeToTls 在握手循环里做。 */
+fun openTcpTransport(ip: String, port: Int): AdbTransport {
+    val socket = Socket()
+    socket.soTimeout = 800
+    socket.connect(java.net.InetSocketAddress(ip, port), 1_200)
+    android.util.Log.w("tvlink", "tcp open $ip:$port")
+    return SocketTransport(socket, ip, port)
 }
 
 /** USB 传输：adb 接口的 bulk IN/OUT 端点。 */
@@ -86,14 +118,13 @@ class UsbTransport(
         val head = ByteArray(AdbProto.HEADER_LEN)
         if (!readFully(head)) return null
         val bb = java.nio.ByteBuffer.wrap(head).order(java.nio.ByteOrder.LITTLE_ENDIAN)
-        bb.int // magic1（宽松）
         val command = bb.int
         val arg0 = bb.int
         val arg1 = bb.int
         val len = bb.int
         bb.int // crc32
-        bb.int // magic2
-        if (len < 0 || len > AdbProto.MAX_PAYLOAD * 8) return null
+        bb.int // magic（宽松）
+        if (len < 0 || len > AdbProto.CONNECT_MAXDATA) return null
         val data = ByteArray(len)
         if (len > 0 && !readFully(data)) return null
         return AdbMessage(command, arg0, arg1, data)

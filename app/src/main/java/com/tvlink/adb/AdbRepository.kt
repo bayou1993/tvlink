@@ -108,15 +108,15 @@ class AdbRepository(private val app: Application, private val scope: CoroutineSc
     }
 
     suspend fun connectNetwork(ip: String, port: Int): TvDevice? {
+        android.util.Log.w("tvlink", "connectNetwork enter $ip:$port")
         val id = "$ip:$port"
         com.tvlink.TvLink.prefs.lastNetworkTarget = id
         markConnecting(id)
-        return runCatching {
-            val socket = Socket()
-            socket.soTimeout = 800
-            socket.connect(InetSocketAddress(ip, port), 1_200)
+        val res = runCatching {
+            val transport = openTcpTransport(ip, port)
             val keys = withContext(Dispatchers.IO) { AdbKeys.loadOrCreate(app) }
-            val s = AdbSession(TvDevice(id, TransportKind.NETWORK, "电视 $ip"), SocketTransport(socket), keys)
+            android.util.Log.w("tvlink", "pubkey=" + android.util.Base64.encodeToString(keys.publicKey.encoded, android.util.Base64.NO_WRAP))
+            val s = AdbSession(TvDevice(id, TransportKind.NETWORK, "电视 $ip"), transport, keys)
             when (s.handshake()) {
                 AdbSession.HandshakeResult.CONNECTED -> {
                     session = s
@@ -140,11 +140,13 @@ class AdbRepository(private val app: Application, private val scope: CoroutineSc
                     dev
                 }
             }
-        }.getOrElse {
+        }.getOrElse { e ->
+            android.util.Log.w("tvlink", "connectNetwork failed: ${e.javaClass.simpleName}: ${e.message}")
             val dev = TvDevice(id, TransportKind.NETWORK, "电视 $ip", state = DeviceState.FAILED)
             upsert(dev)
             dev
         }
+        return res
     }
 
     suspend fun connectUsb(usb: UsbDevice): TvDevice? {
@@ -203,6 +205,18 @@ class AdbRepository(private val app: Application, private val scope: CoroutineSc
         val ver = runCatching { s.shell("getprop ro.build.version.release").trim() }.getOrDefault("")
         val label = listOf(brand, model).filter { it.isNotBlank() }.joinToString(" ").ifBlank { s.device.label }
         s.device = s.device.copy(brand = brand.ifBlank { null }, model = model.ifBlank { null }, androidVersion = ver.ifBlank { null }, label = label)
+    }
+
+    /** 当前会话（镜像/截图用）；未连接返回 null。 */
+    fun sessionOrNull(): AdbSession? = session
+
+    /** 截图：电视端 screencap 落盘 → pull 回本地。 */
+    suspend fun captureScreenshot(target: java.io.File): Boolean {
+        val s = session ?: return false
+        return runCatching {
+            val out = s.shell("screencap -p /sdcard/tvlink-shot.png", 12_000)
+            out.isBlank() && s.pull("/sdcard/tvlink-shot.png", target)
+        }.getOrDefault(false)
     }
 
     suspend fun disconnect() {

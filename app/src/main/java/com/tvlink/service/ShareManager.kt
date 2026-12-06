@@ -66,8 +66,18 @@ class ShareManager(private val app: Application) {
     }
 
     suspend fun startSmb(port: Int = 4445): Boolean = withContext(Dispatchers.IO) {
-        if (!TvLink.root.isRooted) return@withContext false
-        if (!TvLink.root.ensureDnat445()) return@withContext false
+        if (!TvLink.root.isRooted) {
+            // 启动时探测可能早于 Magisk 弹窗授权 → 点开关时再探一次
+            TvLink.root.reprobe()
+        }
+        if (!TvLink.root.isRooted) {
+            android.util.Log.w("tvlink", "smb start: not rooted")
+            return@withContext false
+        }
+        if (!TvLink.root.ensureDnat445()) {
+            android.util.Log.w("tvlink", "smb start: dnat445 failed")
+            return@withContext false
+        }
         runCatching {
             stopSmbLocked()
             val srv = SmbServer(shareDir, port, TvLink.prefs.smbUser, TvLink.prefs.smbPass)
@@ -75,7 +85,10 @@ class ShareManager(private val app: Application) {
             smbServer = srv
             _smbActive.value = true
             true
-        }.getOrDefault(false)
+        }.getOrElse {
+            android.util.Log.w("tvlink", "smb start err=${'$'}{it.javaClass.simpleName}:${'$'}{it.message}")
+            false
+        }
     }
 
     suspend fun stopSmb() = withContext(Dispatchers.IO) {

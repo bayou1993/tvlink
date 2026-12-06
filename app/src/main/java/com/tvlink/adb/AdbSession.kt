@@ -29,67 +29,113 @@ class AdbSession(
 
     enum class HandshakeResult { CONNECTED, UNAUTHORIZED, FAILED }
 
-    private class StreamState(val ourId: Int) {
+    internal class StreamState(val ourId: Int) {
         var peerId: Int = 0
-        val buffer: ByteArrayOutputStream = ByteArrayOutputStream()
+        var data: ByteArray = ByteArray(0)
+        var size: Int = 0
         var closed: Boolean = false
+        private fun grow(cap: Int) {
+            if (data.size >= cap) return
+            val nd = ByteArray(maxOf(data.size * 2, cap))
+            System.arraycopy(data, 0, nd, 0, size)
+            data = nd
+        }
+        fun append(b: ByteArray) {
+            grow(size + b.size)
+            System.arraycopy(b, 0, data, size, b.size)
+            size += b.size
+        }
+        fun take(n: Int): ByteArray? {
+            if (size < n) return null
+            val out = data.copyOfRange(0, n)
+            System.arraycopy(data, n, data, 0, size - n)
+            size -= n
+            return out
+        }
     }
 
     private val streams = HashMap<Int, StreamState>()
     private var localIdSeq = 1
 
     private var sigAlgo = "SHA1withRSA"
+    private val writeLock = Any()
+
+    internal fun writeSync(bytes: ByteArray) = synchronized(writeLock) { transport.write(bytes) }
 
     // ═══════════════════════ 握手 ═══════════════════════
 
     suspend fun handshake(): HandshakeResult = withContext(Dispatchers.IO) {
-        val deadline = System.currentTimeMillis() + 9_000
+        val deadline = System.currentTimeMillis() + 60_000
         var sentCnxn = false
         var sentPubKey = false
         var sentSig = false
         var authRounds = 0
         while (System.currentTimeMillis() < deadline) {
             if (!sentCnxn) {
-                val versionBytes = java.nio.ByteBuffer.allocate(4).order(java.nio.ByteOrder.LITTLE_ENDIAN).putInt(AdbProto.A_VERSION).array()
-                transport.write(AdbProto.encode(AdbProto.CNXN, 0, AdbProto.MAX_PAYLOAD, versionBytes + AdbProto.serviceBytes("host::tvlink")))
+                writeSync(AdbProto.encode(AdbProto.CNXN, AdbProto.A_VERSION, AdbProto.CONNECT_MAXDATA, AdbProto.serviceBytes("host::features=" + AdbProto.CONNECT_FEATURES)))
                 sentCnxn = true
             }
             val m = transport.readMessage() ?: if (transport.timeoutAware) continue else break
+            android.util.Log.w("tvlink", "hs msg cmd=${m.command} arg0=${m.arg0} len=${m.data.size}")
             when (m.command) {
+                AdbProto.STLS -> {
+                    transport.upgradeToTls()
+                    sentCnxn = false // TLS 里重发 CNXN
+                }
                 AdbProto.AUTH -> {
                     authRounds++
                     when (m.arg0) {
                         AdbProto.AUTH_RSAPUBLICKEY -> {
                             sentPubKey = true
                             sendSignature(m.data)
+                            sentSig = true
                         }
                         AdbProto.AUTH_TOKEN -> {
-                            if (!sentPubKey) {
-                                transport.write(AdbProto.encode(AdbProto.AUTH, 0, AdbProto.AUTH_RSAPUBLICKEY, keys.publicKey.encoded))
+                            // 电视连发 TOKEN = 上一签被拒：SHA1 → SHA256 → 公钥弹窗
+                            if (authRounds == 1) {
+                                sendSignature(m.data)
+                                sentSig = true
+                            } else if (authRounds == 2) {
+                                sigAlgo = "SHA256withRSA"
+                                sendSignature(m.data)
+                                sentSig = true
+                            } else if (!sentPubKey) {
+                                writeSync(AdbProto.encode(AdbProto.AUTH, AdbProto.AUTH_RSAPUBLICKEY, 0, AdbKeys.adbPublicKeyAuthPayload(keys.publicKey)))
                                 sentPubKey = true
                             } else {
-                                // 对端不要我们的公钥却继续要 token → 换签名算法重试
-                                if (sigAlgo == "SHA1withRSA") sigAlgo = "SHA256withRSA"
                                 sendSignature(m.data)
                             }
                         }
                         AdbProto.AUTH_SIGNATURE -> { /* 对端签名，忽略，等 CONNECT */ }
                     }
                 }
-                AdbProto.CNXN -> { /* 对端 CNXN：已回过，继续等 CONNECT */ }
-                AdbProto.CONNECT -> return@withContext HandshakeResult.CONNECTED
-                AdbProto.CLSE -> return@withContext if (sentSig || sentPubKey) HandshakeResult.UNAUTHORIZED else HandshakeResult.FAILED
+                AdbProto.CNXN -> {
+                    // 认证成功后设备回 CNXN（设备 banner），不是 CONNECT
+                    android.util.Log.w("tvlink", "hs CONNECTED (peer CNXN)")
+                    return@withContext HandshakeResult.CONNECTED
+                }
+                AdbProto.CONNECT -> {
+                    android.util.Log.w("tvlink", "hs CONNECTED")
+                    return@withContext HandshakeResult.CONNECTED
+                }
+                AdbProto.CLSE -> {
+                    val r = if (sentSig || sentPubKey) HandshakeResult.UNAUTHORIZED else HandshakeResult.FAILED
+                    android.util.Log.w("tvlink", "hs CLSE result=$r")
+                    return@withContext r
+                }
                 AdbProto.READY -> { /* 忽略 */ }
                 else -> { /* 忽略 */ }
             }
         }
-        if (sentSig || sentPubKey) HandshakeResult.UNAUTHORIZED else HandshakeResult.FAILED
+        val r = if (sentSig || sentPubKey) HandshakeResult.UNAUTHORIZED else HandshakeResult.FAILED
+        android.util.Log.w("tvlink", "hs timeout result=$r sentPub=$sentPubKey sentSig=$sentSig rounds=$authRounds")
+        r
     }
 
     private fun sendSignature(token: ByteArray) {
         runCatching {
             val sig = AdbKeys.sign(keys.privateKey, token, sigAlgo)
-            transport.write(AdbProto.encode(AdbProto.AUTH, 0, AdbProto.AUTH_SIGNATURE, sig))
+            writeSync(AdbProto.encode(AdbProto.AUTH, AdbProto.AUTH_SIGNATURE, 0, sig))
         }
     }
 
@@ -99,14 +145,14 @@ class AdbSession(
     suspend fun shell(cmd: String, timeoutMs: Long = 15_000): String = withContext(Dispatchers.IO) {
         val st = openStream("shell:$cmd")
         pump(st, System.currentTimeMillis() + timeoutMs)
-        st.buffer.toString("UTF-8")
+        String(st.data, 0, st.size, Charsets.UTF_8)
     }
 
     private fun openStream(service: String): StreamState {
         val id = localIdSeq++
         val st = StreamState(id)
         streams[id] = st
-        transport.write(AdbProto.encode(AdbProto.OPEN, id, 0, AdbProto.serviceBytes(service)))
+        writeSync(AdbProto.encode(AdbProto.OPEN, id, 0, AdbProto.serviceBytes(service)))
         return st
     }
 
@@ -126,11 +172,12 @@ class AdbSession(
         when (m.command) {
             AdbProto.OKAY -> {
                 val st = streams.values.firstOrNull { it.peerId == 0 } ?: return
+                android.util.Log.w("tvlink", "okay cmd arg0=${m.arg0} arg1=${m.arg1} ourId=${st.ourId}")
                 st.peerId = if (m.arg0 == st.ourId) m.arg1 else m.arg0
             }
             AdbProto.WRTE -> {
                 val st = streams[m.arg0] ?: streams[m.arg1] ?: return
-                st.buffer.write(m.data)
+                synchronized(st) { st.append(m.data) }
             }
             AdbProto.CLSE -> {
                 val st = streams[m.arg0] ?: streams[m.arg1] ?: return
@@ -162,100 +209,192 @@ class AdbSession(
     suspend fun push(file: File, remotePath: String, onProgress: ((Float) -> Unit)? = null): Boolean =
         withContext(Dispatchers.IO) {
             val st = openStream("sync:")
-            if (!awaitOkay(st, System.currentTimeMillis() + 3_000)) return@withContext false
+            if (!awaitOkay(st, System.currentTimeMillis() + 3_000)) {
+                android.util.Log.w("tvlink", "push awaitOkay failed ourId=${st.ourId}")
+                return@withContext false
+            }
 
             val total = file.length()
-            // SEND 包：'SEND\0' + path\0 + mode(u32 BE) + size(u64 BE)
-            val sendPkt = ByteArrayOutputStream().apply {
-                write("SEND\u0000".toByteArray(Charsets.UTF_8))
-                write(remotePath.toByteArray(Charsets.UTF_8))
-                write(0)
-                val bb = java.nio.ByteBuffer.allocate(12).order(java.nio.ByteOrder.BIG_ENDIAN)
-                bb.putInt(0x81A4) // 0644
-                bb.putLong(total)
-                write(bb.array())
-            }.toByteArray()
-            transport.write(AdbProto.encode(AdbProto.WRTE, st.peerId, st.ourId, sendPkt))
+            // AOSP sync v1 帧：id(4B) + len(LE u32) + payload；SEND payload = "path,mode"
+            val req = "$remotePath,33188".toByteArray(Charsets.UTF_8)
+            writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("SEND", req.size, req)))
 
+            var wrote = 0L
             val ok = runCatching {
                 FileInputStream(file).use { input ->
                     val chunk = ByteArray(4096)
-                    var done = 0L
-                    var lastTick = System.currentTimeMillis()
                     while (true) {
                         val n = input.read(chunk)
                         if (n <= 0) break
-                        transport.write(AdbProto.encode(AdbProto.WRTE, st.peerId, st.ourId, chunk.copyOf(n)))
-                        done += n
-                        onProgress?.invoke(if (total > 0) done.toFloat() / total else 1f)
-                        if (System.currentTimeMillis() - lastTick > 1_500) {
-                            // 电视不回包（部分老固件 sync 不回 CLSE）→ 主动收尾
-                            transport.write(AdbProto.encode(AdbProto.WRTE, st.peerId, st.ourId, "DONE".toByteArray()))
-                            transport.write(AdbProto.encode(AdbProto.WRTE, st.peerId, st.ourId, "QUIT".toByteArray()))
-                            lastTick = System.currentTimeMillis() + 100_000
-                        }
+                        writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("DATA", n, chunk.copyOf(n))))
+                        wrote += n
                     }
-                    transport.write(AdbProto.encode(AdbProto.WRTE, st.peerId, st.ourId, "DONE".toByteArray()))
-                    transport.write(AdbProto.encode(AdbProto.WRTE, st.peerId, st.ourId, "QUIT".toByteArray()))
                 }
+                writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("DONE", (file.lastModified() / 1000).toInt())))
                 true
-            }.getOrDefault(false)
+            }.getOrElse {
+                android.util.Log.w("tvlink", "push io err=${it.javaClass.simpleName}:${it.message}")
+                false
+            }
             if (!ok) return@withContext false
 
-            // 收尾：等 CLSE（最多 3s）
-            val quietDeadline = System.currentTimeMillis() + 3_000
-            while (!st.closed && System.currentTimeMillis() < quietDeadline) {
+            // 等 sync 服务的 OKAY / FAIL 帧（最多 5s）
+            var gotOkay = false
+            var syncErr: String? = null
+            var off = 0
+            val stDeadline = System.currentTimeMillis() + 5_000
+            while (!gotOkay && syncErr == null && System.currentTimeMillis() < stDeadline) {
                 val m = transport.readMessage()
-                if (m == null) {
-                    if (!transport.timeoutAware) break
-                    continue
+                if (m != null) {
+                    if (m.command == AdbProto.WRTE && m.data.size >= 4) {
+                        android.util.Log.w("tvlink", "sync wrte id=" + String(m.data, 0, 4, Charsets.US_ASCII) + " len=" + m.data.size)
+                    }
+                    dispatch(m)
+                } else if (!transport.timeoutAware) break
+                synchronized(st) {
+                    val buf = st.data
+                    while (off + 8 <= st.size) {
+                        val id = String(buf, off, 4, Charsets.US_ASCII)
+                        val len = (buf[off + 4].toInt() and 0xFF) or ((buf[off + 5].toInt() and 0xFF) shl 8) or
+                            ((buf[off + 6].toInt() and 0xFF) shl 16) or ((buf[off + 7].toInt() and 0xFF) shl 24)
+                        if (id == "OKAY") gotOkay = true
+                        else if (id == "FAIL" && len > 0) syncErr = String(buf, off + 8, len, Charsets.UTF_8)
+                        off += 8 + len
+                        if (gotOkay || syncErr != null) break
+                    }
                 }
-                dispatch(m)
             }
-            true
+            writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("QUIT", 0)))
+
+            // 自校验：stat 远端文件
+            val stat = runCatching { shell("stat -c %s '$remotePath' 2>/dev/null || echo MISS") }.getOrNull().orEmpty().trim()
+            android.util.Log.w("tvlink", "push stat want=$total wrote=$wrote got=$stat okay=$gotOkay err=$syncErr stBytes=${st.size}")
+            gotOkay
         }
 
-    /** 拉取远端文件到本地（图标解析用）。RECV → DATA×N → DONE/CLSE。 */
+    /** sync 帧：id(4B ASCII) + len(LE u32) + payload */
+    private fun syncFrame(id: String, len: Int, payload: ByteArray? = null): ByteArray {
+        val out = ByteArrayOutputStream()
+        out.write(id.toByteArray(Charsets.US_ASCII))
+        val bb = java.nio.ByteBuffer.allocate(4).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        bb.putInt(len)
+        out.write(bb.array())
+        payload?.let { out.write(it) }
+        return out.toByteArray()
+    }
+
+    /** 拉取远端文件到本地（图标解析用）：RECV 帧 → DATA 帧×N → DONE 帧。 */
     suspend fun pull(remotePath: String, target: File, timeoutMs: Long = 20_000): Boolean =
         withContext(Dispatchers.IO) {
             val st = openStream("sync:")
             if (!awaitOkay(st, System.currentTimeMillis() + 3_000)) return@withContext false
-            transport.write(
-                AdbProto.encode(
-                    AdbProto.WRTE, st.peerId, st.ourId,
-                    ("RECV\u0000" + remotePath + "\u0000").toByteArray(Charsets.UTF_8),
-                )
-            )
+            val path = remotePath.toByteArray(Charsets.UTF_8)
+            writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("RECV", path.size, path)))
             val out = ByteArrayOutputStream()
             val deadline = System.currentTimeMillis() + timeoutMs
+            var off = 0
             var sawDone = false
-            while (!st.closed && !sawDone && System.currentTimeMillis() < deadline) {
+            var syncErr: String? = null
+            while (!sawDone && syncErr == null && System.currentTimeMillis() < deadline) {
                 val m = transport.readMessage()
-                if (m == null) {
-                    if (!transport.timeoutAware) break
-                    continue
-                }
-                when (m.command) {
-                    AdbProto.WRTE -> {
-                        val payload = m.data
-                        if (payload.size >= 4 && payload[0] == 'D'.code.toByte() && payload[1] == 'O'.code.toByte() && payload[2] == 'N'.code.toByte() && payload[3] == 'E'.code.toByte()) {
+                if (m != null) dispatch(m) else if (!transport.timeoutAware) break
+                synchronized(st) {
+                    val buf = st.data
+                    while (off + 8 <= st.size) {
+                        val id = String(buf, off, 4, Charsets.US_ASCII)
+                        val len = (buf[off + 4].toInt() and 0xFF) or ((buf[off + 5].toInt() and 0xFF) shl 8) or
+                            ((buf[off + 6].toInt() and 0xFF) shl 16) or ((buf[off + 7].toInt() and 0xFF) shl 24)
+                        if (id == "DATA") {
+                            out.write(buf, off + 8, len)
+                        } else if (id == "DONE") {
                             sawDone = true
-                        } else if (payload.size >= 4 && payload[0] == 'S'.code.toByte() && payload[1] == 'T'.code.toByte() && payload[2] == 'A'.code.toByte() && payload[3] == 'T'.code.toByte()) {
-                            // STAT 包：跳过
-                        } else {
-                            out.write(payload)
+                        } else if (id == "FAIL" && len > 0) {
+                            syncErr = String(buf, off + 8, len, Charsets.UTF_8)
                         }
+                        off += 8 + len
+                        if (sawDone || syncErr != null) break
                     }
-                    AdbProto.CLSE -> st.closed = true
-                    else -> dispatch(m)
                 }
             }
+            android.util.Log.w("tvlink", "pull got=${out.size()} done=$sawDone err=$syncErr")
             runCatching {
                 target.parentFile?.mkdirs()
                 target.writeBytes(out.toByteArray())
                 true
             }.getOrDefault(false) && out.size() > 0
         }
+
+    // ═══════════════════════ 原始流（scrcpy 镜像用） ═══════════════════════
+
+    /** 打开一条服务流并等到 OKAY；返回可长读长写的 [RawStream]。 */
+    suspend fun openRaw(service: String): RawStream? = withContext(Dispatchers.IO) {
+        val st = openStream(service)
+        if (!awaitOkay(st, System.currentTimeMillis() + 8_000)) {
+            closeStream(st)
+            return@withContext null
+        }
+        RawStream(this@AdbSession, st)
+    }
+
+    private fun closeStream(st: StreamState) {
+        streams.remove(st.ourId)
+        runCatching { writeSync(AdbProto.encode(AdbProto.CLSE, st.peerId, st.ourId, ByteArray(0))) }
+    }
+
+    /** 独占读循环：把 WRTE 派发进各 stream 缓冲，直到 [active] 为假。镜像期间由它喂流。 */
+    suspend fun readLoop(active: () -> Boolean) = withContext(Dispatchers.IO) {
+        while (active()) {
+            val m = transport.readMessage()
+                ?: if (transport.timeoutAware) continue else break
+            dispatch(m)
+        }
+    }
+
+    /** 一条长连接服务流：视频/控制/日志三路 scrcpy socket 都建在它上面。 */
+    class RawStream internal constructor(
+        private val session: AdbSession,
+        private val st: StreamState,
+    ) : Closeable {
+        private fun awaitSize(n: Int, timeoutMs: Long): Boolean {
+            val deadline = System.currentTimeMillis() + timeoutMs
+            while (st.size < n && !st.closed && System.currentTimeMillis() < deadline) {
+                Thread.sleep(20)
+            }
+            return st.size >= n || st.closed
+        }
+
+        /** 读满 n 字节；流关闭或超时返回 null。 */
+        suspend fun readBytes(n: Int, timeoutMs: Long = 30_000): ByteArray? =
+            withContext(Dispatchers.IO) {
+                if (!awaitSize(n, timeoutMs)) return@withContext null
+                synchronized(st) { st.take(n) }
+            }
+
+        suspend fun readInt(timeoutMs: Long = 30_000): Int {
+            val b = readBytes(4, timeoutMs) ?: throw java.io.EOFException("stream closed")
+            return java.nio.ByteBuffer.wrap(b).int
+        }
+
+        /** 读一行（去尾部换行）；流关闭返回 null。scrcpy server 日志用。 */
+        suspend fun readUtf8Line(timeoutMs: Long = 30_000): String? {
+            val sb = StringBuilder()
+            while (true) {
+                val b = readBytes(1, timeoutMs) ?: return sb.toString().takeIf { it.isNotEmpty() }
+                val c = b[0].toInt()
+                if (c == 10) return sb.toString().trimEnd('\r')
+                sb.append(c.toChar())
+            }
+        }
+
+        fun write(bytes: ByteArray) {
+            session.writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, bytes))
+        }
+
+        override fun close() {
+            runCatching { session.writeSync(AdbProto.encode(AdbProto.CLSE, st.peerId, st.ourId, ByteArray(0))) }
+            synchronized(st) { st.closed = true }
+        }
+    }
 
     override fun close() {
         runCatching { transport.close() }

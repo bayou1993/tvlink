@@ -20,6 +20,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,13 +29,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BrightnessAuto
+import androidx.compose.material.icons.rounded.Cast
+import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.NightsStay
@@ -80,8 +86,23 @@ fun TvLinkRoot() {
 @Composable
 private fun TvLinkScaffold(themeState: ThemeState) {
     var tab by rememberSaveable { mutableStateOf(TvTab.CONNECT) }
+    var overlay by remember { mutableStateOf<String?>(null) }
     val rootState by TvLink.root.state.collectAsState()
     val localIp = remember { Net.localIp() }
+
+    // Edge-to-edge：状态栏/导航栏图标深浅跟随明暗主题（深底→浅图标）
+    val view = LocalView.current
+    val isDark = LocalTvTokens.current.dark
+    val activity = LocalContext.current as? android.app.Activity
+    DisposableEffect(isDark, activity) {
+        val w = activity?.window
+        if (w != null) {
+            val ctrl = WindowCompat.getInsetsController(w, w.decorView)
+            ctrl.isAppearanceLightStatusBars = !isDark
+            ctrl.isAppearanceLightNavigationBars = !isDark
+        }
+        onDispose { }
+    }
 
     // 启动即探测 root（进程内缓存，幂等）
     LaunchedEffect(Unit) { TvLink.root.probe() }
@@ -95,6 +116,7 @@ private fun TvLinkScaffold(themeState: ThemeState) {
                 themeState = themeState,
                 onCycleSkin = { TvLink.scope.launch { ThemeStore.toggleSkin() } },
                 onCycleDark = { TvLink.scope.launch { ThemeStore.cycleDark() } },
+                onOpenOverlay = { overlay = it },
                 onRootTap = {
                     TvLink.scope.launch {
                         val s = TvLink.root.reprobe()
@@ -116,6 +138,11 @@ private fun TvLinkScaffold(themeState: ThemeState) {
             TvBottomNav(selected = tab, onSelect = { tab = it })
         }
         ToastHost()
+        when (overlay) {
+            "mirror" -> com.tvlink.ui.mirror.MirrorOverlay(onClose = { overlay = null })
+            "shot" -> com.tvlink.ui.mirror.ScreenshotOverlay(onClose = { overlay = null })
+            else -> Unit
+        }
     }
 }
 
@@ -134,6 +161,7 @@ private fun TvHeader(
     themeState: ThemeState,
     onCycleSkin: () -> Unit,
     onCycleDark: () -> Unit,
+    onOpenOverlay: (String) -> Unit,
     onRootTap: () -> Unit,
 ) {
     val t = LocalTvTokens.current
@@ -162,6 +190,20 @@ private fun TvHeader(
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TvIconButton(
+                icon = Icons.Rounded.Cast,
+                contentDescription = "屏幕镜像（scrcpy 触摸遥控）",
+                onClick = { onOpenOverlay("mirror") },
+                size = 36.dp,
+                radius = 14.dp,
+            )
+            TvIconButton(
+                icon = Icons.Rounded.PhotoCamera,
+                contentDescription = "电视截图",
+                onClick = { onOpenOverlay("shot") },
+                size = 36.dp,
+                radius = 14.dp,
+            )
             TvIconButton(
                 icon = Icons.Rounded.Palette,
                 contentDescription = "切换皮肤（毛玻璃 / 新拟态）",

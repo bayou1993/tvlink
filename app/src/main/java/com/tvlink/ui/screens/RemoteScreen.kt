@@ -8,6 +8,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -107,7 +108,6 @@ fun RemoteScreen() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 2.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -170,8 +170,8 @@ fun RemoteScreen() {
             }
         }
 
-        // ─────────────── 遥控卡 ───────────────
-        AdaptiveCard(contentPadding = PaddingValues(16.dp)) {
+        // ─────────────── 遥控卡（weight 撑满黄金区） ───────────────
+        AdaptiveCard(modifier = Modifier.weight(1f), contentPadding = PaddingValues(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -196,7 +196,7 @@ fun RemoteScreen() {
                 )
             }
             Spacer(Modifier.height(16.dp))
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                 when (padMode) {
                     PadMode.DIAL -> DpadRing(onKey = ::sendKey)
                     PadMode.TOUCHPAD -> TouchpadBox(onKey = ::sendKey)
@@ -216,6 +216,7 @@ fun RemoteScreen() {
             }
         }
     }
+
 }
 
 /** 功能键：图标 + 文案的小按钮。 */

@@ -43,9 +43,15 @@ data class AdbMessage(
 object AdbProto {
     const val HEADER_LEN = 24
     const val MAX_PAYLOAD = 4096
-    const val A_VERSION = 0x01000000
 
-    const val MAGIC = 0x4c444f53
+    /** CNXN 声明的本端接收上限（kadb/AOSP：1 MiB）。 */
+    const val CONNECT_MAXDATA = 1024 * 1024
+
+    /** AOSP host banner：feature 协商走 "host::features=csv"。 */
+    const val CONNECT_FEATURES = "shell_v2,cmd,abb_exec,stat_v2,ls_v2,sendrecv_v2"
+    const val A_VERSION = 0x01000001 // 0x01000001 = AOSP skip-checksum 版本
+
+    const val MAGIC = 0x41444642 // classic ADB post-header magic 'BFDA'
 
     const val CNXN = 0x4e584e43 // 'CNXN'
     const val AUTH = 0x48545541 // 'AUTH'
@@ -56,18 +62,20 @@ object AdbProto {
     const val OKAY = 0x59414b4f // 'OKAY'
     const val WRTE = 0x45545257 // 'WRTE'
 
+    const val STLS = 0x534c5453 // 'STLS'：adb wifi 的 TLS 升级信号
     const val AUTH_TOKEN = 1
-    const val AUTH_RSAPUBLICKEY = 2
-    const val AUTH_SIGNATURE = 3
+    const val AUTH_SIGNATURE = 2
+    const val AUTH_RSAPUBLICKEY = 3
 
     fun encode(command: Int, arg0: Int, arg1: Int, data: ByteArray): ByteArray {
         val buf = ByteBuffer.allocate(HEADER_LEN + data.size).order(ByteOrder.LITTLE_ENDIAN)
-        buf.putInt(MAGIC)
         buf.putInt(command)
         buf.putInt(arg0)
         buf.putInt(arg1)
         buf.putInt(data.size)
-        buf.putInt(crc32(data))
+        var sum = 0
+        for (b in data) sum += b.toInt() and 0xFF
+        buf.putInt(sum)
         buf.putInt(command.inv())
         buf.put(data)
         return buf.array()
@@ -84,14 +92,13 @@ object AdbProto {
         val head = ByteArray(HEADER_LEN)
         if (!readFully(input, head)) return null
         val bb = ByteBuffer.wrap(head).order(ByteOrder.LITTLE_ENDIAN)
-        @Suppress("unused") val magic = bb.int // 宽松：不校验 magic1
         val command = bb.int
         val arg0 = bb.int
         val arg1 = bb.int
         val len = bb.int
-        @Suppress("unused") val crc = bb.int
-        @Suppress("unused") val magic2 = bb.int
-        if (len < 0 || len > MAX_PAYLOAD * 8) return null
+        @Suppress("unused") val checksum = bb.int // 宽松：不校验
+        @Suppress("unused") val inv = bb.int // command.inv()，宽松
+        if (len < 0 || len > CONNECT_MAXDATA) return null // 入站帧上限 = CNXN 广播的接收上限（kadb 同构）
         val data = ByteArray(len)
         if (len > 0 && !readFully(input, data)) return null
         return AdbMessage(command, arg0, arg1, data)

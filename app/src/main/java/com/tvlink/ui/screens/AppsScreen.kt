@@ -9,6 +9,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -117,7 +118,6 @@ fun AppsScreen() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 2.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -244,6 +244,11 @@ fun AppsScreen() {
             onSelect = { subtab = it },
         )
 
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
         when (subtab) {
             AppSubtab.LOCAL -> {
                 // 5 分钟内新保存的包 → 高亮置顶
@@ -257,7 +262,9 @@ fun AppsScreen() {
                     }
                 }
                 if (apks.isEmpty() && !scanning) {
-                    EmptyHint("还没扫描到 APK\n在微信里保存一个安装包再回到本页，或点上方「导入指引」。")
+                    Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        EmptyHint("还没扫描到 APK\n在微信里保存一个安装包再回到本页，或点上方「导入指引」。")
+                    }
                 }
                 apks.filterNot { it.recent }.forEach { apk ->
                     ApkCard(apk = apk, installing = installing == apk.path, onInstall = ::install)
@@ -265,10 +272,14 @@ fun AppsScreen() {
             }
             AppSubtab.TV -> {
                 if (connected == null) {
-                    EmptyHint("尚未连接电视\n去「设备连接」页扫描并连接电视后，这里会列出电视上已装的应用。")
+                    Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        EmptyHint("尚未连接电视\n去「设备连接」页扫描并连接电视后，这里会列出电视上已装的应用。")
+                    }
                 } else {
                     if (tvApps.isEmpty()) {
-                        EmptyHint("正在读取电视应用列表…")
+                        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                            EmptyHint("正在读取电视应用列表…")
+                        }
                     }
                     tvApps.forEach { app ->
                         TvAppCard(
@@ -289,6 +300,8 @@ fun AppsScreen() {
                         )
                     }
                 }
+            }
+        }
             }
         }
     }
