@@ -35,7 +35,10 @@ class ApkScannerRepository(private val app: Application) {
         _scanning.value = true
         try {
             val list = withContext(Dispatchers.IO) { doScan() }
-            _apks.value = list
+            // 保留手动/公网导入的条目（cache 目录不在扫描范围），否则 ON_RESUME 重扫会抹掉
+            _apks.value = (
+                list + _apks.value.filter { it.source == ScannedApk.Source.IMPORTED }
+                ).distinctBy { it.path }.sortedByDescending { it.modified }
             lastScanAt = System.currentTimeMillis()
         } finally {
             _scanning.value = false
