@@ -215,9 +215,9 @@ class AdbSession(
             }
 
             val total = file.length()
-            // AOSP sync v1 帧：id(4B) + len(LE u32) + payload；SEND payload = "path,mode"
-            val req = "$remotePath,33188".toByteArray(Charsets.UTF_8)
-            writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("SEND", req.size, req)))
+            // AOSP sync.cpp send_packet：id(4B) + u32(nameLen) + u32(dataLen) + name + data
+            val path = remotePath.toByteArray(Charsets.UTF_8)
+            writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("SEND", path, u32le(33188))))
 
             var wrote = 0L
             val ok = runCatching {
@@ -226,11 +226,11 @@ class AdbSession(
                     while (true) {
                         val n = input.read(chunk)
                         if (n <= 0) break
-                        writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("DATA", n, chunk.copyOf(n))))
+                        writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("DATA", null, chunk.copyOf(n))))
                         wrote += n
                     }
                 }
-                writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("DONE", (file.lastModified() / 1000).toInt())))
+                writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("DONE", null, u32le((file.lastModified() / 1000).toInt()))))
                 true
             }.getOrElse {
                 android.util.Log.w("tvlink", "push io err=${it.javaClass.simpleName}:${it.message}")
@@ -253,18 +253,18 @@ class AdbSession(
                 } else if (!transport.timeoutAware) break
                 synchronized(st) {
                     val buf = st.data
-                    while (off + 8 <= st.size) {
+                    while (off + 12 <= st.size) {
                         val id = String(buf, off, 4, Charsets.US_ASCII)
-                        val len = (buf[off + 4].toInt() and 0xFF) or ((buf[off + 5].toInt() and 0xFF) shl 8) or
-                            ((buf[off + 6].toInt() and 0xFF) shl 16) or ((buf[off + 7].toInt() and 0xFF) shl 24)
+                        val nl = u32at(buf, off + 4)
+                        val dl = u32at(buf, off + 8)
                         if (id == "OKAY") gotOkay = true
-                        else if (id == "FAIL" && len > 0) syncErr = String(buf, off + 8, len, Charsets.UTF_8)
-                        off += 8 + len
+                        else if (id == "FAIL" && dl > 0) syncErr = String(buf, off + 12 + nl, dl, Charsets.UTF_8)
+                        off += 12 + nl + dl
                         if (gotOkay || syncErr != null) break
                     }
                 }
             }
-            writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("QUIT", 0)))
+            writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("QUIT")))
 
             // 自校验：stat 远端文件
             val stat = runCatching { shell("stat -c %s '$remotePath' 2>/dev/null || echo MISS") }.getOrNull().orEmpty().trim()
@@ -272,16 +272,27 @@ class AdbSession(
             gotOkay
         }
 
-    /** sync 帧：id(4B ASCII) + len(LE u32) + payload */
-    private fun syncFrame(id: String, len: Int, payload: ByteArray? = null): ByteArray {
+    /** sync 帧（AOSP sync.cpp send_packet）：id(4B) + u32(nameLen) + u32(dataLen) + name + data */
+    private fun syncFrame(id: String, name: ByteArray? = null, data: ByteArray? = null): ByteArray {
+        val fn = name ?: ByteArray(0)
+        val d = data ?: ByteArray(0)
         val out = ByteArrayOutputStream()
         out.write(id.toByteArray(Charsets.US_ASCII))
-        val bb = java.nio.ByteBuffer.allocate(4).order(java.nio.ByteOrder.LITTLE_ENDIAN)
-        bb.putInt(len)
+        val bb = java.nio.ByteBuffer.allocate(8).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        bb.putInt(fn.size)
+        bb.putInt(d.size)
         out.write(bb.array())
-        payload?.let { out.write(it) }
+        out.write(fn)
+        out.write(d)
         return out.toByteArray()
     }
+
+    private fun u32le(v: Int): ByteArray =
+        java.nio.ByteBuffer.allocate(4).order(java.nio.ByteOrder.LITTLE_ENDIAN).putInt(v).array()
+
+    private fun u32at(b: ByteArray, i: Int): Int =
+        (b[i].toInt() and 0xFF) or ((b[i + 1].toInt() and 0xFF) shl 8) or
+            ((b[i + 2].toInt() and 0xFF) shl 16) or ((b[i + 3].toInt() and 0xFF) shl 24)
 
     /** 拉取远端文件到本地（图标解析用）：RECV 帧 → DATA 帧×N → DONE 帧。 */
     suspend fun pull(remotePath: String, target: File, timeoutMs: Long = 20_000): Boolean =
@@ -289,7 +300,7 @@ class AdbSession(
             val st = openStream("sync:")
             if (!awaitOkay(st, System.currentTimeMillis() + 3_000)) return@withContext false
             val path = remotePath.toByteArray(Charsets.UTF_8)
-            writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("RECV", path.size, path)))
+            writeSync(AdbProto.encode(AdbProto.WRTE, st.ourId, st.peerId, syncFrame("RECV", path, u32le(33188))))
             val out = ByteArrayOutputStream()
             val deadline = System.currentTimeMillis() + timeoutMs
             var off = 0
@@ -300,18 +311,18 @@ class AdbSession(
                 if (m != null) dispatch(m) else if (!transport.timeoutAware) break
                 synchronized(st) {
                     val buf = st.data
-                    while (off + 8 <= st.size) {
+                    while (off + 12 <= st.size) {
                         val id = String(buf, off, 4, Charsets.US_ASCII)
-                        val len = (buf[off + 4].toInt() and 0xFF) or ((buf[off + 5].toInt() and 0xFF) shl 8) or
-                            ((buf[off + 6].toInt() and 0xFF) shl 16) or ((buf[off + 7].toInt() and 0xFF) shl 24)
+                        val nl = u32at(buf, off + 4)
+                        val dl = u32at(buf, off + 8)
                         if (id == "DATA") {
-                            out.write(buf, off + 8, len)
+                            out.write(buf, off + 12 + nl, dl)
                         } else if (id == "DONE") {
                             sawDone = true
-                        } else if (id == "FAIL" && len > 0) {
-                            syncErr = String(buf, off + 8, len, Charsets.UTF_8)
+                        } else if (id == "FAIL" && dl > 0) {
+                            syncErr = String(buf, off + 12 + nl, dl, Charsets.UTF_8)
                         }
-                        off += 8 + len
+                        off += 12 + nl + dl
                         if (sawDone || syncErr != null) break
                     }
                 }

@@ -1,5 +1,7 @@
 package com.tvlink.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -23,6 +25,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Usb
@@ -40,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -187,6 +191,39 @@ fun ConnectScreen(onGoto: (TvTab) -> Unit = {}) {
                         )
                     }
                 }
+            }
+        }
+
+        // ─────────────── 更新通道 ───────────────
+        val ctx = LocalContext.current
+        val verName = runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrDefault("")
+        AdaptiveCard(contentPadding = PaddingValues(16.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("更新通道", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = tvAnimColor(t.textPrimary, "up-title"))
+                Text("当前 v$verName", fontSize = 10.sp, color = tvAnimColor(t.textMuted, "up-ver"))
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "新版发布在 GitHub Releases（只保留最近 3 版）；点击跳下载页取安装包。",
+                fontSize = 10.sp, color = tvAnimColor(t.textMuted, "up-sub"),
+            )
+            Spacer(Modifier.height(10.dp))
+            TvButton(
+                onClick = {
+                    runCatching {
+                        ctx.startActivity(
+                            Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/bayou1993/tvlink/releases")),
+                        )
+                    }
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Icon(Icons.Rounded.Download, null, tint = tvAnimColor(t.accent, "up-ic"), modifier = Modifier.size(14.dp))
+                Text("前往 GitHub 下载页", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = tvAnimColor(t.accent, "up-t"))
             }
         }
 
