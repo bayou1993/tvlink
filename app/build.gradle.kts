@@ -13,7 +13,7 @@ android {
         minSdk = 23 // Android 6.0 —— 覆盖老电视/盒子
         targetSdk = 34
         versionCode = 1
-        versionName = "1.0.0"
+        versionName = "1.3.1"
         vectorDrawables.useSupportLibrary = true
     }
 

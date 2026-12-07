@@ -90,16 +90,18 @@ private fun TvLinkScaffold(themeState: ThemeState) {
     val rootState by TvLink.root.state.collectAsState()
     val localIp = remember { Net.localIp() }
 
-    // Edge-to-edge：状态栏/导航栏图标深浅跟随明暗主题（深底→浅图标）
+    // Edge-to-edge：状态栏/导航栏图标深浅跟随明暗主题（深底→浅图标）；
+    // 镜像/截图层恒为黑底 → 展开期间强制浅色图标，关闭后恢复主题跟随。
     val view = LocalView.current
     val isDark = LocalTvTokens.current.dark
     val activity = LocalContext.current as? android.app.Activity
-    DisposableEffect(isDark, activity) {
+    DisposableEffect(isDark, activity, overlay) {
         val w = activity?.window
         if (w != null) {
             val ctrl = WindowCompat.getInsetsController(w, w.decorView)
-            ctrl.isAppearanceLightStatusBars = !isDark
-            ctrl.isAppearanceLightNavigationBars = !isDark
+            val lightIcons = if (overlay != null) true else !isDark
+            ctrl.isAppearanceLightStatusBars = lightIcons
+            ctrl.isAppearanceLightNavigationBars = lightIcons
         }
         onDispose { }
     }

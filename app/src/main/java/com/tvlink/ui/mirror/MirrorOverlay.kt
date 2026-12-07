@@ -12,8 +12,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -126,10 +128,10 @@ fun MirrorOverlay(onClose: () -> Unit) {
             factory = { textureView },
         )
 
-        // 顶栏：状态胶囊 + 关闭
+        // 顶栏：状态胶囊 + 关闭（让开状态栏）
         Row(
             modifier =
-                Modifier.fillMaxWidth().align(Alignment.TopCenter).padding(12.dp),
+                Modifier.fillMaxWidth().align(Alignment.TopCenter).statusBarsPadding().padding(12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -165,16 +167,18 @@ fun MirrorOverlay(onClose: () -> Unit) {
                 fontSize = 11.sp,
                 color = Color.White.copy(alpha = 0.6f),
                 modifier =
-                    Modifier.align(Alignment.TopCenter).padding(top = 56.dp, start = 16.dp, end = 16.dp),
+                    Modifier.align(Alignment.TopCenter).statusBarsPadding()
+                        .padding(top = 56.dp, start = 16.dp, end = 16.dp),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }
 
-        // 底栏：常用按键
+        // 底栏：常用按键（让开导航栏/手势条）
         Row(
             modifier =
-                Modifier.fillMaxWidth().align(Alignment.BottomCenter).padding(horizontal = 24.dp, vertical = 18.dp),
+                Modifier.fillMaxWidth().align(Alignment.BottomCenter).navigationBarsPadding()
+                    .padding(horizontal = 24.dp, vertical = 18.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
         ) {
