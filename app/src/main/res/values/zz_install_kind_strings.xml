@@ -1,0 +1,11 @@
+<resources>
+    <!-- Install-kind preview and transfer cancellation (install/transfer reliability). -->
+    <string name="install_kind_new">全新安装</string>
+    <string name="install_kind_update">更新 %1$s → %2$s</string>
+    <string name="install_kind_update_unknown">更新</string>
+    <string name="install_kind_reinstall">重新安装</string>
+    <string name="install_kind_downgrade">降级被阻止</string>
+    <string name="install_kind_downgrade_blocked">电视上已经装了更新的版本（code %1$s）。需要这个旧版本的话，先卸载它。</string>
+    <string name="transfer_cancelled">传输已取消，没有安装任何东西。</string>
+    <string name="transfer_tv_disconnected">电视断开了。重新连接后再试一次安装。</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compact remote: overflow, app shortcuts and secondary sheet -->
+    <string name="rc_more">更多选项</string>
+    <string name="rc_num_0_9">0–9</string>
+    <string name="rc_add_tv_app">添加电视应用</string>
+    <string name="rc_remove_app">移除应用</string>
+    <string name="rc_remove_app_confirm">把 %1$s 从电视快捷方式中移除？</string>
+    <string name="rc_remove">移除</string>
+
+    <string name="rc_picker_title">添加电视应用</string>
+    <string name="rc_search_apps">搜索应用</string>
+    <string name="rc_apps_loading">正在读取已安装的应用…</string>
+    <string name="rc_apps_empty">这台电视上没有用户应用</string>
+    <string name="rc_apps_error">无法从电视读取应用列表</string>
+    <string name="rc_app_launch_failed">无法在电视上打开 %1$s</string>
+</resources>

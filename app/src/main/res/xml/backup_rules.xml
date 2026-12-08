@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="file" path="adbkeys/" />
+    <exclude domain="file" path="widget_token" />
+    <exclude domain="file" path="screenshots/" />
+    <exclude domain="file" path="diagnostics/" />
+    <exclude domain="sharedpref" path="sftp_host_keys.xml" />
+</full-backup-content>

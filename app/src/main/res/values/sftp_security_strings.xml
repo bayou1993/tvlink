@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sftp_host_key_label">服务器 SHA-256 指纹</string>
+    <string name="sftp_host_key_help">首次使用或确认换过密钥后，向服务器管理员索取指纹。留空则沿用已保存的指纹。</string>
+    <string name="sftp_host_key_required">连接前输入服务器可信的 SHA256: 指纹。</string>
+    <string name="sftp_host_key_invalid">输入 OpenSSH 格式的 SHA256: 指纹。</string>
+    <string name="sftp_host_key_mismatch">服务器指纹不匹配。TV Tools 在发送密码前就拦截了连接。和你的服务器管理员核对指纹。</string>
+    <string name="sftp_host_key_replace_title">替换已保存的指纹？</string>
+    <string name="sftp_host_key_replace_help">只有服务器管理员确认过这个指纹才继续。连接成功后 TV Tools 会保存它。</string>
+    <string name="sftp_host_key_replace_action">验证并连接</string>
+    <string name="sftp_host_key_save_failed">服务器指纹保存失败。重新连接试试。</string>
+    <string name="sftp_host_key_retry">保存的指纹变了。核对后再重新连接。</string>
+    <string name="sftp_invalid_port">输入 1 到 65535 之间的端口。</string>
+    <string name="sftp_connection_failed">连不上 SFTP 服务器。检查地址、服务器和凭据。</string>
+    <string name="sftp_tv_connection_lost">选中的电视断开或变了。重新连接后再试。</string>
+</resources>

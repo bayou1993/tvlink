@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 17 local-network permission -->
+    <string name="permission_225_local_title">允许访问本地网络</string>
+    <string name="permission_225_local_body">Android 17 会阻止发现电视和 IP 连接，直到允许 TV Tools 使用你的 Wi-Fi。数据不会离开你的网络。</string>
+    <string name="permission_225_local_allow">允许</string>
+    <string name="permission_225_local_settings">打开设置</string>
+    <string name="permission_225_local_denied">还是被拦？打开 设置 → 应用 → TV Tools → 权限，允许「附近的设备」/「本地网络」。</string>
+</resources>

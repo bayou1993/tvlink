@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_confirm_destination">把这个文件发给 %1$s？</string>
+    <string name="share_destination_changed">选中的电视变了或断开了。重新连接后再分享一次。</string>
+</resources>

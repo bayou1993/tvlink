@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_connection_lost">选中的电视离线了。打开调试开关，确认两台设备在同一网络，然后重试。</string>
+    <string name="music_reconnecting">正在重新连接选中的电视…</string>
+    <string name="music_scan_error">没能从电视读取音乐。重新扫描试试。</string>
+    <string name="music_play_error">电视打不开这首曲目。确认电视上有支持该音频格式的应用。</string>
+    <string name="music_upload_named">正在上传 %1$s</string>
+    <string name="music_reading_source">正在读取选中的文件…</string>
+    <string name="music_read_error">手机上有些文件读不出来。确认文件还在，需要的话重新选择。</string>
+    <string name="music_send_error">电视没能保存部分文件。检查电视的剩余存储后重试。</string>
+    <string name="music_opening_track">正在电视上打开…</string>
+    <string name="music_opened_on_tv">已在电视上打开</string>
+    <string name="music_track_queued">已加入队列</string>
+    <string name="music_track_selected">已选中</string>
+    <string name="music_delete_error">电视没能删除选中的曲目。</string>
+</resources>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- TV tweaks -->
+    <string name="tweaks_title">电视调节</string>
+    <string name="tweaks_intro">改动通过 ADB 应用到已连接的电视。</string>
+    <string name="tweaks_connect_first">先连接电视</string>
+    <string name="tweaks_connect_first_body">打开「连接」标签，和电视配对，再回到这里。</string>
+    <string name="tweaks_load_failed">无法读取电视设置：%1$s</string>
+    <string name="tweaks_error_unknown">未知错误</string>
+
+    <string name="tweaks_section_network">网络</string>
+    <string name="tweaks_section_performance">性能</string>
+    <string name="tweaks_section_capture">截屏</string>
+    <string name="tweaks_section_power">电源</string>
+
+    <string name="tweaks_dns_title">私有 DNS 去广告</string>
+    <string name="tweaks_dns_on">开</string>
+    <string name="tweaks_dns_off">关</string>
+    <string name="tweaks_dns_body">%1$s —— 在所有应用里屏蔽广告和跟踪器。</string>
+    <string name="tweaks_dns_host">DNS 服务器：%1$s</string>
+    <string name="tweaks_dns_unsupported">私有 DNS 需要电视是 Android 9 或更高版本。</string>
+    <string name="tweaks_dns_failed">无法修改私有 DNS：%1$s</string>
+    <string name="tweaks_dns_enabled">私有 DNS 已开启</string>
+    <string name="tweaks_dns_disabled">私有 DNS 已关闭</string>
+
+    <string name="tweaks_animations_title">更快的动画</string>
+    <string name="tweaks_animations_on">开：菜单动画快一倍（缩放 %1$s）。</string>
+    <string name="tweaks_animations_off">关：正常速度（缩放 %1$s）。</string>
+    <string name="tweaks_animations_failed">无法修改动画速度：%1$s</string>
+    <string name="tweaks_animations_done">动画速度已更新</string>
+
+    <string name="tweaks_caches_title">清理全部应用缓存</string>
+    <string name="tweaks_caches_body">腾出空间，不删应用和数据。</string>
+    <string name="tweaks_caches_button">清理缓存</string>
+    <string name="tweaks_caches_cleared">缓存已清理</string>
+    <string name="tweaks_caches_failed">无法清理缓存：%1$s</string>
+
+    <string name="tweaks_screenshot_title">截图</string>
+    <string name="tweaks_screenshot_body">把电视画面存到相册。受保护的视频可能是黑的。</string>
+    <string name="tweaks_screenshot_button">截图</string>
+    <string name="tweaks_screenshot_saved">截图已存到相册</string>
+    <string name="tweaks_screenshot_failed">无法截图：%1$s</string>
+
+    <string name="tweaks_restart">重启电视</string>
+    <string name="tweaks_restart_button">立即重启</string>
+    <string name="tweaks_restart_body">重启期间电视会离线。</string>
+    <string name="tweaks_restart_confirm_title">重启这台电视？</string>
+    <string name="tweaks_restart_confirm_body">连接会断开。等电视开机后再重连。</string>
+    <string name="tweaks_restart_done">重启命令已发出。等电视回来再重连。</string>
+    <string name="tweaks_restart_failed">无法重启电视：%1$s</string>
+    <string name="tweaks_sleep_button">电视待机</string>
+    <string name="tweaks_sleep_body">让电视进入待机。</string>
+    <string name="tweaks_sleep_done">待机命令已发出</string>
+    <string name="tweaks_sleep_failed">无法让电视待机：%1$s</string>
+    <string name="tweaks_cancel">取消</string>
+</resources>

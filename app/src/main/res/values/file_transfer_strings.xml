@@ -1,0 +1,4 @@
+<resources>
+    <string name="network_transfer_stalled">传输卡住了。重新传一次这个文件。</string>
+    <string name="network_transfer_size_mismatch">电视没有确认完整的文件大小。重新传一次。</string>
+</resources>

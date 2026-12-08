@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Beta-only announcement. A future remote feed can replace the local copy. -->
+    <string name="announcement_beta_title">加入 TV Tools 的 Telegram 群</string>
+    <string name="announcement_beta_body">这是一个测试提示。加入我们的 Telegram 频道，跟进测试版、反馈问题。</string>
+    <string name="announcement_beta_join">加入 \@avithegod_github</string>
+    <string name="announcement_close">关闭公告</string>
+    <string name="telegram_channel_handle">\@avithegod_github</string>
+</resources>

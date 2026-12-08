@@ -1,0 +1,1 @@
+Guided TV setup, in-app languages, customizable remote and Home, and clearer music uploads and playback. Export a diagnostic ZIP with attachments or a remote layout. TV app commands confirm the target TV, SFTP checks the server fingerprint, and Android Keystore protects the ADB identity. GitHub builds check for updates on startup.

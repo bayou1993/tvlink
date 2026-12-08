@@ -1,0 +1,29 @@
+name: Publish beta APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing beta tag, such as v1.95-beta.15
+        required: true
+        type: string
+      source_sha:
+        description: Full commit SHA used to build the signed APK
+        required: true
+        type: string
+      staging_release_id:
+        description: ID of the dedicated draft holding the signed APK and notes
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    uses: ./.github/workflows/release-android.yml
+    with:
+      channel: beta
+      tag: ${{ inputs.tag }}
+      source_sha: ${{ inputs.source_sha }}
+      staging_release_id: ${{ inputs.staging_release_id }}

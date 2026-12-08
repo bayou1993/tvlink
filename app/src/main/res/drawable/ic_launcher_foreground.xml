@@ -1,27 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 电视机身 + 底座 + 信号波，白色前景 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- 屏幕 -->
+
+    <!-- TV body -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M30,30 L78,30 Q84,30 84,36 L84,60 Q84,66 78,66 L30,66 Q24,66 24,60 L24,36 Q24,30 30,30 Z" />
-    <!-- 屏幕内凹（透出底色） -->
+        android:fillColor="#F4FFF6"
+        android:pathData="M27,27 L68,27 C73,27 77,31 77,36 L77,54 C77,59 73,63 68,63 L27,63 C22,63 18,59 18,54 L18,36 C18,31 22,27 27,27 Z" />
+
+    <!-- Screen -->
     <path
-        android:fillColor="#4F6DF5"
-        android:pathData="M31,37 L77,37 L77,59 L31,59 Z" />
-    <!-- 播放三角 -->
+        android:fillColor="#0B3B20"
+        android:pathData="M26,32 L69,32 C70.7,32 72,33.3 72,35 L72,55 C72,56.7 70.7,58 69,58 L26,58 C24.3,58 23,56.7 23,55 L23,35 C23,33.3 24.3,32 26,32 Z" />
+
+    <!-- Wireless signal -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M48,42 L64,48 L48,54 Z" />
-    <!-- 支柱与底座 -->
+        android:fillColor="#00000000"
+        android:pathData="M31,40 C35,36 41,36 45,40"
+        android:strokeColor="#8DF7B0"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M50,66 L58,66 L58,74 L50,74 Z" />
+        android:fillColor="#00000000"
+        android:pathData="M33,45 C36,42 40,42 43,45"
+        android:strokeColor="#8DF7B0"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M38,74 L70,74 Q73,74 73,77 Q73,80 70,80 L38,80 Q35,80 35,77 Q35,74 38,74 Z" />
+        android:fillColor="#00000000"
+        android:pathData="M35,50 C37,48 39,48 41,50"
+        android:strokeColor="#8DF7B0"
+        android:strokeLineCap="round"
+        android:strokeWidth="3" />
+
+    <!-- Stand -->
+    <path
+        android:fillColor="#F4FFF6"
+        android:pathData="M45,63 L53,63 L53,67 L59,67 C60.1,67 61,67.9 61,69 C61,70.1 60.1,71 59,71 L37,71 C35.9,71 35,70.1 35,69 C35,67.9 35.9,67 37,67 L43,67 L43,63 Z" />
+
+    <!-- Remote body -->
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M75,44 C80.5,44 85,48.5 85,54 L85,76 C85,81.5 80.5,86 75,86 C69.5,86 65,81.5 65,76 L65,54 C65,48.5 69.5,44 75,44 Z" />
+
+    <!-- D-pad ring -->
+    <path
+        android:fillColor="#0B3B20"
+        android:pathData="M75,52 C79.4,52 83,55.6 83,60 C83,64.4 79.4,68 75,68 C70.6,68 67,64.4 67,60 C67,55.6 70.6,52 75,52 Z" />
+
+    <!-- D-pad center -->
+    <path
+        android:fillColor="#FFD166"
+        android:pathData="M75,57 C76.7,57 78,58.3 78,60 C78,61.7 76.7,63 75,63 C73.3,63 72,61.7 72,60 C72,58.3 73.3,57 75,57 Z" />
+
+    <!-- Buttons -->
+    <path
+        android:fillColor="#0B3B20"
+        android:pathData="M75,72 C76.4,72 77.5,73.1 77.5,74.5 C77.5,75.9 76.4,77 75,77 C73.6,77 72.5,75.9 72.5,74.5 C72.5,73.1 73.6,72 75,72 Z" />
+    <path
+        android:fillColor="#0B3B20"
+        android:pathData="M75,79.5 C76.4,79.5 77.5,80.6 77.5,82 C77.5,83.4 76.4,84.5 75,84.5 C73.6,84.5 72.5,83.4 72.5,82 C72.5,80.6 73.6,79.5 75,79.5 Z" />
 </vector>

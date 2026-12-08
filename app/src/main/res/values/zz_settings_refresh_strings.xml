@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Themes and quick looks -->
+    <string name="theme_white">纯白</string>
+    <string name="appearance_paper_white">纸白</string>
+    <string name="appearance_warm_sand">暖沙</string>
+    <string name="appearance_rose">玫瑰</string>
+    <string name="appearance_ocean">海洋</string>
+    <string name="appearance_midnight">午夜</string>
+    <string name="pure_white_surfaces_with_a_touch_of_gray">纯白表面，浅灰面板</string>
+
+    <!-- Settings card headlines -->
+    <string name="settings_appearance_more_title">更多外观选项</string>
+    <string name="settings_display_details_title">显示详情</string>
+    <string name="settings_remote_options_title">遥控器选项</string>
+    <string name="settings_maintenance_title">维护</string>
+    <string name="settings_maintenance_details_title">截图和诊断</string>
+    <string name="settings_updates_title">更新</string>
+</resources>

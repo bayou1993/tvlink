@@ -1,0 +1,45 @@
+name: Verify and publish Android APK
+
+on:
+  workflow_call:
+    inputs:
+      channel:
+        required: true
+        type: string
+      tag:
+        required: true
+        type: string
+      source_sha:
+        required: true
+        type: string
+      staging_release_id:
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tv-tools-android-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Avithegod2010/TV-Tools' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout the trusted workflow revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Verify and publish the pre-signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_CHANNEL: ${{ inputs.channel }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          RELEASE_SOURCE_SHA: ${{ inputs.source_sha }}
+          STAGING_RELEASE_ID: ${{ inputs.staging_release_id }}
+        run: bash scripts/release/publish_staged_android_release.sh

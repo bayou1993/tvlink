@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home: discovery failures get a concrete next step instead of a generic empty list. -->
+    <string name="home_discovery_no_network_title">没有局域网连接</string>
+    <string name="home_discovery_no_network_body">把手机连上 Wi-Fi 或网线，再扫描一次。也可以用 IP 地址添加电视。</string>
+    <string name="home_discovery_mdns_failed_title">发现服务不可用</string>
+    <string name="home_discovery_mdns_failed_body">mDNS 发现启动失败。用 IP 地址连接，或确认手机和电视在同一个非访客 Wi-Fi，且无线调试已打开。</string>
+    <string name="home_discovery_connection_help">连接帮助</string>
+</resources>

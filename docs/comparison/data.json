@@ -1,0 +1,1211 @@
+{
+  "schemaVersion": 1,
+  "verificationDate": "2026-12-07",
+  "title": "Android TV toolbox comparison",
+  "scope": "TV Tools, atvTools and Tellyscope, compared on documented behaviour. Documentation silence is recorded as UNKNOWN, never as absence.",
+  "apps": [
+    {
+      "id": "tv-tools",
+      "name": "TV Tools",
+      "shortName": "TV Tools",
+      "version": "2.2.6",
+      "released": "2026-12-06",
+      "platforms": "Android 8.0+",
+      "price": "Free, open source",
+      "pricingNote": "MIT licence. No ads and no paid tier.",
+      "license": "MIT",
+      "url": "https://github.com/Avithegod2010/TV-Tools",
+      "releaseUrl": "https://github.com/Avithegod2010/TV-Tools/releases/tag/v2.2.6",
+      "affiliation": "This repository"
+    },
+    {
+      "id": "atvtools",
+      "name": "atvTools",
+      "shortName": "atvTools",
+      "version": "1.3.2 Android / 1.7.1 iOS",
+      "released": "2026-09-14",
+      "releasedLabel": "Android 14 Sep 2026 · iOS 1.7.1 live December 2026",
+      "platforms": "Android, iOS 15+",
+      "price": "Free with ads on Android; $0.99 on iOS",
+      "pricingNote": "Android is ad-supported with an optional premium unlock. The iOS app is a one-time $0.99 purchase.",
+      "license": "Closed source",
+      "url": "https://atvtools.app/",
+      "releaseUrl": "https://atvtools.app/changelog-android.html",
+      "affiliation": "Third party"
+    },
+    {
+      "id": "tellyscope",
+      "name": "Tellyscope",
+      "shortName": "Tellyscope",
+      "version": "0.17.0",
+      "released": "2026-11-25",
+      "platforms": "Android 8.0+",
+      "price": "Free, open source",
+      "pricingNote": "GPL-3.0. Free on GitHub and Google Play, with no ads.",
+      "license": "GPL-3.0",
+      "url": "https://github.com/man15h/tellyscope",
+      "releaseUrl": "https://github.com/man15h/tellyscope/releases/tag/v0.17.0",
+      "affiliation": "Third party"
+    }
+  ],
+  "categories": [
+    {
+      "id": "availability",
+      "name": "Availability, price and platform",
+      "intro": "What each app is, what it costs, and which phones it runs on."
+    },
+    {
+      "id": "connection",
+      "name": "Connection and discovery",
+      "intro": "Finding a TV, pairing with it, and keeping several TVs connected."
+    },
+    {
+      "id": "remote",
+      "name": "Remote control",
+      "intro": "Turning the phone into a remote, and how far that remote can be customised."
+    },
+    {
+      "id": "screen",
+      "name": "Screen mirroring and capture",
+      "intro": "Seeing the TV screen on the phone, plus screenshots and recordings."
+    },
+    {
+      "id": "apps",
+      "name": "App installation and management",
+      "intro": "Sideloading, updating, backing up and managing apps on the TV."
+    },
+    {
+      "id": "files",
+      "name": "Files and media",
+      "intro": "Browsing the TV's storage and moving files both ways."
+    },
+    {
+      "id": "debloat",
+      "name": "Debloating and safety",
+      "intro": "Turning off unwanted built-in apps, and the safeguards around it."
+    },
+    {
+      "id": "tweaks",
+      "name": "TV tweaks and customisation",
+      "intro": "Small system changes that change how the TV behaves."
+    },
+    {
+      "id": "monitor",
+      "name": "Monitoring and diagnostics",
+      "intro": "Live information about the TV and what runs on it."
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy",
+      "intro": "What leaves the phone, and what the apps say about it."
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility and languages",
+      "intro": "Reachability beyond the default look, feel and language."
+    },
+    {
+      "id": "distribution",
+      "name": "Community and distribution",
+      "intro": "Where the app comes from, and how it updates."
+    }
+  ],
+  "sources": [
+    {
+      "id": "tv-readme",
+      "title": "TV Tools README (v2.2.6)",
+      "publisher": "TV Tools repository",
+      "url": "https://github.com/Avithegod2010/TV-Tools/blob/v2.2.6/README.md",
+      "kind": "Primary",
+      "usedFor": "Documented features, pairing steps, privacy statement and links."
+    },
+    {
+      "id": "tv-changelog",
+      "title": "TV Tools changelog (2.2.5 and 2.2.6)",
+      "publisher": "TV Tools repository",
+      "url": "https://github.com/Avithegod2010/TV-Tools/blob/v2.2.6/CHANGELOG.md",
+      "kind": "Primary",
+      "usedFor": "Feature additions in 2.2.5 and the translation-only scope of 2.2.6."
+    },
+    {
+      "id": "tv-guide",
+      "title": "TV Tools guide (feature catalogue)",
+      "publisher": "TV Tools repository",
+      "url": "https://github.com/Avithegod2010/TV-Tools/blob/v2.2.6/GUIDE.md",
+      "kind": "Primary",
+      "usedFor": "Detailed feature list. Older than the README, so used only where it matches current code."
+    },
+    {
+      "id": "tv-source",
+      "title": "TV Tools source tree (v2.2.6)",
+      "publisher": "TV Tools repository",
+      "url": "https://github.com/Avithegod2010/TV-Tools/tree/v2.2.6",
+      "kind": "Primary",
+      "usedFor": "Confirming that named screens and services exist in the tagged source."
+    },
+    {
+      "id": "tv-debloat-doc",
+      "title": "TV Tools debloat documentation",
+      "publisher": "TV Tools repository",
+      "url": "https://github.com/Avithegod2010/TV-Tools/blob/v2.2.6/docs/DEBLOAT.md",
+      "kind": "Primary",
+      "usedFor": "Debloat lists, protected packages, history and restore behaviour."
+    },
+    {
+      "id": "tv-release",
+      "title": "TV Tools 2.2.6 release",
+      "publisher": "GitHub",
+      "url": "https://github.com/Avithegod2010/TV-Tools/releases/tag/v2.2.6",
+      "kind": "Primary",
+      "usedFor": "Release date and signed APK artefact."
+    },
+    {
+      "id": "atv-site",
+      "title": "atvTools official site",
+      "publisher": "tvDev",
+      "url": "https://atvtools.app/",
+      "kind": "Primary",
+      "usedFor": "Feature list, Android versus iOS matrix and version numbers."
+    },
+    {
+      "id": "atv-privacy",
+      "title": "atvTools privacy policy",
+      "publisher": "tvDev",
+      "url": "https://atvtools.app/privacy.html",
+      "kind": "Primary",
+      "usedFor": "Android crash reporting, iOS data handling and pricing model."
+    },
+    {
+      "id": "atv-play",
+      "title": "atvTools on Google Play",
+      "publisher": "Google",
+      "url": "https://play.google.com/store/apps/details?id=dev.vodik7.atvtools",
+      "kind": "Primary",
+      "usedFor": "Ad-supported listing, in-app purchases, Data safety panel and update date."
+    },
+    {
+      "id": "atv-appstore",
+      "title": "atvTools on the App Store",
+      "publisher": "Apple",
+      "url": "https://apps.apple.com/us/app/atvtools/id1661419573",
+      "kind": "Primary",
+      "usedFor": "iOS price, iOS version, minimum iOS version and privacy label."
+    },
+    {
+      "id": "tel-readme",
+      "title": "Tellyscope README",
+      "publisher": "Tellyscope repository",
+      "url": "https://github.com/man15h/tellyscope/blob/main/README.md",
+      "kind": "Primary",
+      "usedFor": "Features, safety rules, supported platforms, privacy and build flavours."
+    },
+    {
+      "id": "tel-changelog",
+      "title": "Tellyscope changelog (0.17.0)",
+      "publisher": "Tellyscope repository",
+      "url": "https://github.com/man15h/tellyscope/blob/main/CHANGELOG.md",
+      "kind": "Primary",
+      "usedFor": "0.17.0 changes, including remote modes, dependency warnings and install fallback."
+    },
+    {
+      "id": "tel-play",
+      "title": "Tellyscope on Google Play",
+      "publisher": "Google",
+      "url": "https://play.google.com/store/apps/details?id=app.tellyscope",
+      "kind": "Primary",
+      "usedFor": "Store listing, Data safety panel, supported devices and list count."
+    },
+    {
+      "id": "tel-devices",
+      "title": "tellyscope-devices list repository",
+      "publisher": "Tellyscope project",
+      "url": "https://github.com/man15h/tellyscope-devices",
+      "kind": "Primary",
+      "usedFor": "List provenance, MIT licence of the data repository and logo licensing rules."
+    },
+    {
+      "id": "cyt",
+      "title": "CleanYourTV",
+      "publisher": "Gathin23",
+      "url": "https://github.com/Gathin23/cleanyourtv",
+      "kind": "Primary",
+      "usedFor": "Upstream per-model debloat lists used by both TV Tools and Tellyscope (MIT)."
+    }
+  ],
+  "readmeRows": [
+    "av.ios",
+    "av.free",
+    "av.no_ads",
+    "av.open_source",
+    "cn.rooms",
+    "rm.macros",
+    "sc.mirror",
+    "ap.split_bundles",
+    "db.disable_only",
+    "db.protected",
+    "tw.shell",
+    "di.play"
+  ],
+  "features": [
+    {
+      "id": "av.android",
+      "category": "availability",
+      "name": "Android phone app",
+      "summary": "Ships as an Android app for the phone or tablet that talks to the TV.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Android 8.0 and newer.", "evidence": ["tv-readme"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Phone and tablet app on Google Play.", "evidence": ["atv-play"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Android 8.0 and newer.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "av.ios",
+      "category": "availability",
+      "name": "iPhone and iPad app",
+      "summary": "A native client for Apple phones and tablets.",
+      "values": {
+        "tv-tools": { "status": "UNSUPPORTED", "note": "Android only; no iOS client is published.", "evidence": ["tv-readme"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "iPhone and iPad, iOS 15+. The official site also claims Mac and Vision support, which the App Store listing does not show.", "evidence": ["atv-appstore", "atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "UNSUPPORTED", "note": "Requires an Android phone.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "av.free",
+      "category": "availability",
+      "name": "Free to use",
+      "summary": "Whether the documented experience is free, and where payment starts.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Free under the MIT licence; no paid tier.", "evidence": ["tv-readme"], "confidence": "high" },
+        "atvtools": { "status": "PARTIAL", "note": "Android is ad-supported with an optional premium unlock; iOS costs $0.99.", "evidence": ["atv-play", "atv-appstore", "atv-privacy"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Free on GitHub and Play; no paid tier found.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "av.no_ads",
+      "category": "availability",
+      "name": "No advertising",
+      "summary": "The app does not show ads anywhere in its own interface.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "No ads stated in the README and no ad SDK in the build.", "evidence": ["tv-readme"], "confidence": "high" },
+        "atvtools": { "status": "UNSUPPORTED", "note": "Google Play lists the app as containing ads.", "evidence": ["atv-play", "atv-privacy"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "README states no ads, tracking or accounts.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "av.open_source",
+      "category": "availability",
+      "name": "Open-source code",
+      "summary": "The full app source is published under an open licence.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "MIT; Kotlin source on GitHub.", "evidence": ["tv-readme"], "confidence": "high" },
+        "atvtools": { "status": "UNSUPPORTED", "note": "Closed source; no public repository found.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "GPL-3.0; Kotlin source on GitHub.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "cn.discovery",
+      "category": "connection",
+      "name": "Automatic TV discovery",
+      "summary": "Finds TVs on the local network without typing an address.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "mDNS plus a subnet scan for port 5555.", "evidence": ["tv-readme", "tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Certified Android TV and Fire TV devices appear automatically.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Rescans every 10 seconds, with a Rescan button.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "cn.manual_ip",
+      "category": "connection",
+      "name": "Add a TV by IP address",
+      "summary": "A fallback for boxes that discovery does not find.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Manual address entry, including custom ports.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Add by IP, for example 192.168.1.20:5555.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Add one by its IP address.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "cn.pairing_code",
+      "category": "connection",
+      "name": "Android 11+ pairing code",
+      "summary": "Pairs with wireless debugging using the six-digit code on the TV.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Pair device with pairing code, remembered per TV.", "evidence": ["tv-readme"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "The official setup guide covers debugging but does not describe the six-digit flow.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Android 11+ pairing; the Play build needs Android 12+ on the phone.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "cn.firetv",
+      "category": "connection",
+      "name": "Amazon Fire TV support",
+      "summary": "Connects to Fire TV devices over legacy ADB on port 5555.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Documented Fire TV steps and port 5555.", "evidence": ["tv-readme"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Fire TV devices are listed as supported.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Tested on Fire TV with Fire OS 8.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "cn.multi_tv",
+      "category": "connection",
+      "name": "Keep several TVs",
+      "summary": "Saves more than one TV and switches between them.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Saved devices, chips on Home and a multi-TV dashboard.", "evidence": ["tv-guide", "tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Device list with saved TVs.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Rename or forget TVs; each keeps its own page.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "cn.autoreconnect",
+      "category": "connection",
+      "name": "Automatic reconnect",
+      "summary": "Restores the connection after a drop without starting over.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Connection watchdog with auto-reconnect.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not described in the official feature list.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "TVs reconnect by themselves, including after port changes.", "evidence": ["tel-readme", "tel-changelog"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "cn.qr",
+      "category": "connection",
+      "name": "QR hand-off between phones",
+      "summary": "Shares a connection setup by showing a QR code.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "QR hand-off screen ships in the app.", "evidence": ["tv-source", "tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "cn.doctor",
+      "category": "connection",
+      "name": "Connection troubleshooting",
+      "summary": "In-app help when a TV is found but will not connect.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Connection doctor and an mDNS browser screen.", "evidence": ["tv-source", "tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Setup guidance exists; no diagnostic screen documented.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "PARTIAL", "note": "Step-by-step pairing guide per TV brand and clear offline reasons.", "evidence": ["tel-readme"], "confidence": "medium" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "cn.rooms",
+      "category": "connection",
+      "name": "Rooms and TV groups",
+      "summary": "Groups TVs so one command reaches several at once.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Rooms, a group remote and broadcast keys.", "evidence": ["tv-guide", "tv-source"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "No grouping feature described.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "UNKNOWN", "note": "No grouping feature described.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "cn.wol",
+      "category": "connection",
+      "name": "Scheduled Wake-on-LAN",
+      "summary": "Wakes a TV at a set time or when Wi-Fi returns.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Daily wake schedule, wake when Wi-Fi returns, manual WOL.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Power control is documented; Wake-on-LAN is not.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Power control is documented; Wake-on-LAN is not.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "cn.access_control",
+      "category": "connection",
+      "name": "Review ADB access on the TV",
+      "summary": "Shows which computers the TV allows and removes the others.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Device access screen with this phone's fingerprint and revoke steps.", "evidence": ["tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Who has access lists keys and removes all but this phone.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "rm.dpad",
+      "category": "remote",
+      "name": "D-pad and media keys",
+      "summary": "Directional navigation, OK, back, home and volume.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "D-pad with quick keys and a persistent injector.", "evidence": ["tv-readme", "tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Full remote with D-pad and media keys.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Icon keys like the Google TV phone remote, with Menu.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "rm.pointer",
+      "category": "remote",
+      "name": "Touchpad, pointer and mouse",
+      "summary": "Moves a cursor on the TV by touch or drag.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Touchpad mode plus an air-mouse pointer.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Mouse mode and a large touch area on the remote.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Touchpad or pointer, using a virtual mouse on the TV.", "evidence": ["tel-readme", "tel-changelog"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "rm.gamepad",
+      "category": "remote",
+      "name": "Game controller mode",
+      "summary": "Turns the phone into a gamepad for the TV.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Gamepad mode with layout options.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "PARTIAL", "note": "Gamepad and button remapping are Android only.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "A classic-controller layout, sideways in the hand.", "evidence": ["tel-readme", "tel-changelog"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "rm.keyboard",
+      "category": "remote",
+      "name": "Phone keyboard input",
+      "summary": "Types into the TV's text fields from the phone.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Live keyboard with modifier combos.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Phone keyboard and paste into the TV.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Keyboard key opens typing on the TV.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "rm.voice",
+      "category": "remote",
+      "name": "Voice input",
+      "summary": "Speaks into the phone for search or dictation on the TV.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Voice typing next to the keyboard.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Voice search and dictation, with a newer microphone mode on Android.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Not described in the README.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "rm.media",
+      "category": "remote",
+      "name": "Now playing and transport",
+      "summary": "Shows what is playing and offers play, pause and skip.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Now playing line with seek and a sleep timer.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Media control with track info on the phone.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Volume and mute are documented; transport controls are not.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "rm.shortcuts",
+      "category": "remote",
+      "name": "App shortcuts on the remote",
+      "summary": "Opens chosen TV apps with one tap from the remote.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Up to eight TV apps, with real icons pulled from the TV.", "evidence": ["tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "One-tap shortcuts for TV apps and shell commands.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Up to four docked apps plus streaming buttons.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "rm.macros",
+      "category": "remote",
+      "name": "Macro recorder",
+      "summary": "Records a sequence of key presses and replays it.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Macro recorder with saved macro tiles.", "evidence": ["tv-guide", "tv-source"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Button remapping exists; key-sequence macros are not documented.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "rm.layout",
+      "category": "remote",
+      "name": "Remote layout editor",
+      "summary": "Changes the remote's columns, pad size and visible rows.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "One, two or three columns, pad size and hidden sections, saved per TV.", "evidence": ["tv-guide", "tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "PARTIAL", "note": "Mirroring buttons can be resized, faded and swapped; the remote layout itself is not documented as editable.", "evidence": ["atv-site"], "confidence": "medium" },
+        "tellyscope": { "status": "UNKNOWN", "note": "One documented remote design; no layout editor described.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "rm.skins",
+      "category": "remote",
+      "name": "Remote skins and themes",
+      "summary": "More than one visual style for the remote and the app.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Seven remote skins and twelve app themes.", "evidence": ["tv-guide", "tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Native Material and Liquid Glass looks; no theme picker documented.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Material 3 throughout; no theme picker documented.", "evidence": ["tel-readme", "tel-changelog"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "rm.floating",
+      "category": "remote",
+      "name": "Floating remote over other apps",
+      "summary": "A small remote bubble that stays on screen.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Overlay bubble service, opt-in.", "evidence": ["tv-guide", "tv-source"], "confidence": "high" },
+        "atvtools": { "status": "PARTIAL", "note": "Floating and full-screen remote are Android only.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "rm.widget",
+      "category": "remote",
+      "name": "Home-screen widget and quick tile",
+      "summary": "Remote controls outside the app.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Remote widget, compact widget, now-playing widget and a Quick Settings tile.", "evidence": ["tv-guide", "tv-source"], "confidence": "high" },
+        "atvtools": { "status": "PARTIAL", "note": "Widgets and shortcuts are Android only.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "sc.mirror",
+      "category": "screen",
+      "name": "Screen mirroring",
+      "summary": "Shows the TV screen live on the phone.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "H.264 stream over raw ADB with a screencap fallback.", "evidence": ["tv-readme", "tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Screen mirroring on Android and iOS.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Not listed among documented features.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "sc.mirror_touch",
+      "category": "screen",
+      "name": "Tap and swipe on the mirrored screen",
+      "summary": "Controls the TV by touching its mirrored picture.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Tap and swipe control, with on-screen back, home and menu.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Tap to interact with the mirrored screen.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "UNKNOWN", "note": "No mirroring feature documented.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "sc.screenshot",
+      "category": "screen",
+      "name": "Screenshot of the TV",
+      "summary": "Captures a still and saves it to the phone.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Screenshot with retention settings and a gallery.", "evidence": ["tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Capture, share or save a screenshot.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Saves a screenshot to the phone.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "sc.record",
+      "category": "screen",
+      "name": "Screen recording",
+      "summary": "Records video of the TV screen to the phone.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "15, 30 or 60 second recordings saved to Movies.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Recording with share and save.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Not listed among documented features.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "sc.record_audio",
+      "category": "screen",
+      "name": "Recording with audio",
+      "summary": "Captures the TV's sound alongside its picture.",
+      "values": {
+        "tv-tools": { "status": "UNKNOWN", "note": "Recording is documented; audio capture is not.", "evidence": ["tv-guide"], "confidence": "low" },
+        "atvtools": { "status": "SUPPORTED", "note": "Audio capture when the TV runs Android 11 or newer.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Recording is not documented.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "ap.install_apk",
+      "category": "apps",
+      "name": "Install an APK",
+      "summary": "Sends a single APK from the phone to the TV.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Install from the app, the share sheet or a long-press on a phone app.", "evidence": ["tv-readme"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Sideload APK files from the phone.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Install from an APK on the phone.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "ap.split_bundles",
+      "category": "apps",
+      "name": "Split APKs and app bundles",
+      "summary": "Installs .apks, .xapk or .apkm packages, not only single APKs.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Splits and bundles are unpacked and installed with pm install-multiple.", "evidence": ["tv-guide", "tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "APK, XAPK, APKM and APKS.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": ".apks, .xapk and .apkm, with a copy-and-install fallback.", "evidence": ["tel-readme", "tel-changelog"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "ap.install_preview",
+      "category": "apps",
+      "name": "New, update or downgrade preview",
+      "summary": "Says what an install will do before it starts.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Install-kind preview, including blocked downgrades.", "evidence": ["tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Says new, update or older version before installing.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "ap.install_progress",
+      "category": "apps",
+      "name": "Detailed install progress",
+      "summary": "Shows stage, bytes, speed and where an install failed.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Stage, percentage, bytes, speed, ETA and retry.", "evidence": ["tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "PARTIAL", "note": "Install dialog stays open and reports failures; byte-level progress is not documented.", "evidence": ["tel-readme", "tel-changelog"], "confidence": "medium" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "ap.list",
+      "category": "apps",
+      "name": "App list with icons and sizes",
+      "summary": "Browses installed apps with search and real icons.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Real icons loaded from the TV, sizes, search and filters.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Apps list with a context menu per app.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Running, Installed and Built-in tabs with search.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "ap.batch",
+      "category": "apps",
+      "name": "Batch app actions",
+      "summary": "Selects several apps and acts on them at once.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Multi-select for backup, uninstall, force-stop, clear data, disable and APK extraction.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Actions are documented per app; batch selection is not.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Debloat ticks groups; app actions are documented one at a time.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "ap.force_stop",
+      "category": "apps",
+      "name": "Force-stop a running app",
+      "summary": "Stops an app that is running on the TV.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Force-stop from the app list.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Force-stop and clear data from the app menu.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Stop an app from Apps.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "ap.permissions",
+      "category": "apps",
+      "name": "Grant or revoke app permissions",
+      "summary": "Changes an app's runtime permissions from the phone.",
+      "values": {
+        "tv-tools": { "status": "UNKNOWN", "note": "Not listed among documented features.", "evidence": ["tv-guide"], "confidence": "low" },
+        "atvtools": { "status": "SUPPORTED", "note": "Grant and revoke permissions, including for pre-installed apps.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Not listed among documented features.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "ap.backup_apk",
+      "category": "apps",
+      "name": "Save an app's APK",
+      "summary": "Copies an installed app's APK off the TV.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Backup base and split APKs with metadata.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Download an app's APK from the app menu.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Not listed among documented features.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "ap.restore",
+      "category": "apps",
+      "name": "Restore backed-up apps",
+      "summary": "Reinstalls a previous backup in one step.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "One-tap restore through pm install-multiple.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "APK saving is documented; a backup library is not.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Not listed among documented features.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "fi.browse",
+      "category": "files",
+      "name": "Browse TV storage",
+      "summary": "Shows the TV's folders and files.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Grid or list, folder sizes and storage analyzer.", "evidence": ["tv-readme"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Built-in file manager.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Files for Download and Movies.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "fi.upload",
+      "category": "files",
+      "name": "Send files to the TV",
+      "summary": "Copies files from the phone to the TV.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Upload to any folder, remembered per TV.", "evidence": ["tv-readme", "tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Send files from the phone.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "To Download and Movies.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "fi.download",
+      "category": "files",
+      "name": "Save files from the TV",
+      "summary": "Copies files from the TV to the phone.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Download queue with multi-select.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "File manager copy, move and delete are documented; saving to the phone is not stated.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Open, save to the phone or delete from Download and Movies.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "fi.manage",
+      "category": "files",
+      "name": "Copy, move, rename and delete",
+      "summary": "Organises files on the TV from the phone.",
+      "values": {
+        "tv-tools": { "status": "PARTIAL", "note": "Copy, move and delete are documented; rename is not.", "evidence": ["tv-guide"], "confidence": "medium" },
+        "atvtools": { "status": "SUPPORTED", "note": "Copy, move, rename and delete.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "PARTIAL", "note": "Upload, save and delete; copy, move and rename are not documented.", "evidence": ["tel-readme"], "confidence": "medium" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "fi.play",
+      "category": "files",
+      "name": "Play the TV's media",
+      "summary": "Opens videos, music or pictures from the TV on the TV.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Music player with queue, plus Show on TV for captures.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not listed among documented features.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Open on TV, falling back to VLC only when nothing can play it.", "evidence": ["tel-readme", "tel-changelog"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "fi.sftp",
+      "category": "files",
+      "name": "SFTP browser",
+      "summary": "Browses and pushes files to an SFTP server.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "SFTP screen with host-key pinning.", "evidence": ["tv-source", "tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not listed among documented features.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Not listed among documented features.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "db.lists",
+      "category": "debloat",
+      "name": "Per-model debloat lists",
+      "summary": "Suggests unwanted built-in apps using a list for the TV's model.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "529 bundled CleanYourTV lists with model matching.", "evidence": ["tv-debloat-doc"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Shell is offered for manual removal; curated lists are not documented.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "330+ tested lists in the README; the Play listing says 450+.", "evidence": ["tel-readme", "tel-play"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "db.disable_only",
+      "category": "debloat",
+      "name": "Disable built-in apps, never uninstall",
+      "summary": "Built-in apps can only be turned off, so they can come back.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Only pm disable-user is used for built-in apps.", "evidence": ["tv-debloat-doc"], "confidence": "high" },
+        "atvtools": { "status": "UNSUPPORTED", "note": "Offers uninstall as well as disable, including for pre-installed apps.", "evidence": ["atv-site", "atv-play"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Never runs pm uninstall --user 0 for built-in apps.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "db.protected",
+      "category": "debloat",
+      "name": "Protected packages",
+      "summary": "Critical apps cannot be disabled, with no override.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Core and launcher packages are protected; list entries cannot override.", "evidence": ["tv-debloat-doc"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "No protected-package policy is documented.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Built-in protection wins; lists can only add warnings.", "evidence": ["tel-readme", "tel-devices"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "db.history",
+      "category": "debloat",
+      "name": "Per-TV change history",
+      "summary": "Records what was changed on each TV.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Debloat history scoped to the TV, capped at 500 records.", "evidence": ["tv-debloat-doc"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Every change in that TV's History, with Undo where possible.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "db.undo",
+      "category": "debloat",
+      "name": "Undo the last change",
+      "summary": "Reverses the most recent debloat action.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Undo last from the debloat screen.", "evidence": ["tv-debloat-doc"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Undo per row in History.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "db.restore_all",
+      "category": "debloat",
+      "name": "Restore everything",
+      "summary": "Turns back on only what the app turned off.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Restore all for the connected TV.", "evidence": ["tv-debloat-doc"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Restores apps, Home, Private DNS and animation speed.", "evidence": ["tel-readme", "tel-changelog"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "db.warnings",
+      "category": "debloat",
+      "name": "What may break before you disable",
+      "summary": "Warns when turning an app off affects something else.",
+      "values": {
+        "tv-tools": { "status": "PARTIAL", "note": "Caution badges by package name; no per-app dependency notes.", "evidence": ["tv-debloat-doc"], "confidence": "medium" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Lists what breaks beside the package, sourced from the list data.", "evidence": ["tel-readme", "tel-devices"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "db.custom_source",
+      "category": "debloat",
+      "name": "Your own list source",
+      "summary": "Points the app at a self-hosted or forked list.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Own HTTPS folder with index.json, cached offline.", "evidence": ["tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Own copy of tellyscope-devices, set in Settings.", "evidence": ["tel-readme", "tel-devices"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "db.signature",
+      "category": "debloat",
+      "name": "Signature-checked list data",
+      "summary": "Refuses list data that cannot be verified.",
+      "values": {
+        "tv-tools": { "status": "UNKNOWN", "note": "A custom HTTPS source is supported; signature checking is not documented.", "evidence": ["tv-changelog"], "confidence": "low" },
+        "atvtools": { "status": "NOT_APPLICABLE", "note": "No list-download feature.", "evidence": ["atv-site"], "confidence": "medium" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Signed data/ list; an unsigned list never replaces it.", "evidence": ["tel-readme", "tel-changelog"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "db.reset",
+      "category": "debloat",
+      "name": "Reset the TV to how it shipped",
+      "summary": "One action that puts apps, Home and tweaks back.",
+      "values": {
+        "tv-tools": { "status": "UNKNOWN", "note": "Restore covers debloat changes; a full reset is not documented.", "evidence": ["tv-debloat-doc"], "confidence": "low" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Reset TV with one Undo.", "evidence": ["tel-readme", "tel-changelog"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "tw.private_dns",
+      "category": "tweaks",
+      "name": "Private DNS ad blocking",
+      "summary": "Points the TV at an ad-blocking DNS resolver.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "One-tap AdGuard Private DNS, reversible.", "evidence": ["tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not listed among documented features.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Private DNS with a put-back if it fails.", "evidence": ["tel-readme", "tel-changelog"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "tw.animations",
+      "category": "tweaks",
+      "name": "Faster system animations",
+      "summary": "Shortens window and transition animation scales.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "One-tap faster animations.", "evidence": ["tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not listed among documented features.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Faster animations, with Fire TV exceptions.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "tw.caches",
+      "category": "tweaks",
+      "name": "Clear every app cache",
+      "summary": "Empties cached data for all apps in one action.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "One-tap cache clearing.", "evidence": ["tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Clear all apps cache with one button.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Clear caches in Tweaks.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "tw.launcher",
+      "category": "tweaks",
+      "name": "Change the TV's home screen",
+      "summary": "Installs or switches to another launcher.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Launcher picker marking the current home screen.", "evidence": ["tv-readme", "tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not listed among documented features.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Projectivy, FLauncher, AT4K or Monet, and back again.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "tw.shell",
+      "category": "tweaks",
+      "name": "ADB shell",
+      "summary": "Runs raw shell commands on the TV.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Interactive shell with Ctrl+C, clear and copy.", "evidence": ["tv-readme"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "Shell tab on both platforms.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Shell in Advanced; changes ask first.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "tw.automation",
+      "category": "tweaks",
+      "name": "Scheduled maintenance",
+      "summary": "Runs routine jobs such as cache trims on a schedule.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Daily cache trim and daily screenshot jobs.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not listed among documented features.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Not listed among documented features.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "tw.themes",
+      "category": "tweaks",
+      "name": "App themes and per-TV looks",
+      "summary": "Changes the app's own appearance, optionally per TV.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Twelve themes, per-TV accent and portable look sharing.", "evidence": ["tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Native platform styling; no theme picker documented.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Material 3 styling; no theme picker documented.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "mo.device_info",
+      "category": "monitor",
+      "name": "Storage, RAM and CPU gauges",
+      "summary": "Live device vitals for the connected TV.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Rings for storage, RAM, CPU and network, plus uptime.", "evidence": ["tv-readme"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "CPU, RAM, storage and network gauges.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "CPU, memory and storage rings with network speed.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "mo.per_app",
+      "category": "monitor",
+      "name": "Per-app resource usage",
+      "summary": "Shows which apps use CPU, memory and data.",
+      "values": {
+        "tv-tools": { "status": "UNKNOWN", "note": "Device-wide gauges are documented; per-app breakdown is not.", "evidence": ["tv-readme"], "confidence": "low" },
+        "atvtools": { "status": "UNKNOWN", "note": "Running apps are listed; per-app usage is not documented.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Apps with processes, connections and data used.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "mo.network",
+      "category": "monitor",
+      "name": "Network speed and signal",
+      "summary": "Measures or displays the TV's network.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Throughput test plus live network usage.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "PARTIAL", "note": "Network usage is shown; a speed test and signal details are not documented.", "evidence": ["atv-site"], "confidence": "medium" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Network speed, Wi-Fi, signal and MAC.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "mo.connected",
+      "category": "monitor",
+      "name": "What is plugged into the TV",
+      "summary": "Lists paired or connected devices and inputs.",
+      "values": {
+        "tv-tools": { "status": "PARTIAL", "note": "Live TV input sources are listed; a general connected-device list is not documented.", "evidence": ["tv-guide"], "confidence": "medium" },
+        "atvtools": { "status": "PARTIAL", "note": "HDMI input selector (Android only); no device list documented.", "evidence": ["atv-site"], "confidence": "medium" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Shows what is paired or plugged into the TV.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "pr.tracking",
+      "category": "privacy",
+      "name": "No analytics or usage tracking",
+      "summary": "Nothing about app use is sent to the developer.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "No analytics, telemetry or cloud; stated in README and SECURITY.md.", "evidence": ["tv-readme"], "confidence": "high" },
+        "atvtools": { "status": "PARTIAL", "note": "Android sends anonymous crash reports via Firebase Crashlytics; iOS sends nothing. Play's Data safety panel says no data collected.", "evidence": ["atv-privacy", "atv-play"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "No ads, tracking or accounts; only list fetches and an optional update check.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "pr.local",
+      "category": "privacy",
+      "name": "Stays on the local network",
+      "summary": "The app talks to the TV directly, without a cloud account.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "ADB traffic only, plus an opt-in update check.", "evidence": ["tv-readme"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "ADB between phone and TV; crash reports on Android are the exception.", "evidence": ["atv-privacy"], "confidence": "high" },
+        "tellyscope": { "status": "PARTIAL", "note": "Fetches debloat lists from GitHub and checks for updates every 30 minutes in the GitHub build; the Play build does neither.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "ac.talkback",
+      "category": "accessibility",
+      "name": "Screen-reader labels",
+      "summary": "Controls expose usable names to TalkBack and similar tools.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "TalkBack labels on switches and controls; 48 dp minimum keys.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "The App Store says accessibility features are not yet indicated; no Android statement found.", "evidence": ["atv-appstore"], "confidence": "low" },
+        "tellyscope": { "status": "UNKNOWN", "note": "No accessibility statement found.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "ac.text",
+      "category": "accessibility",
+      "name": "Text size and display density",
+      "summary": "Lets the interface grow beyond the system default.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Text 80-200% and three density levels.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "PARTIAL", "note": "Follows system font scaling, with long-text wrapping fixed in 0.17.0.", "evidence": ["tel-changelog"], "confidence": "medium" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "ac.contrast",
+      "category": "accessibility",
+      "name": "High contrast and colour-blind signals",
+      "summary": "Options for contrast and non-colour status cues.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "High contrast, colour-blind-safe signals and reduced motion.", "evidence": ["tv-guide"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "UNKNOWN", "note": "Not described in official documentation.", "evidence": ["tel-readme"], "confidence": "low" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "ac.languages",
+      "category": "accessibility",
+      "name": "Interface translations",
+      "summary": "Languages the interface is translated into.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Six languages, including German, Hindi, Russian, Marathi, French and Spanish.", "evidence": ["tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "SUPPORTED", "note": "English and five more per the App Store listing.", "evidence": ["atv-appstore"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Eight languages in the README; the Play listing names six.", "evidence": ["tel-readme", "tel-play"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "di.github",
+      "category": "distribution",
+      "name": "Signed APK on GitHub",
+      "summary": "The build is published as a GitHub release.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Signed APK plus an update manifest on each release.", "evidence": ["tv-release"], "confidence": "high" },
+        "atvtools": { "status": "UNSUPPORTED", "note": "Closed source; distributed through app stores.", "evidence": ["atv-site"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "GitHub APK from the github flavour.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "di.play",
+      "category": "distribution",
+      "name": "Google Play listing",
+      "summary": "Available from Google Play.",
+      "values": {
+        "tv-tools": { "status": "UNSUPPORTED", "note": "Sideload only; F-Droid packaging is prepared but the app is not published there either.", "evidence": ["tv-readme"], "confidence": "medium" },
+        "atvtools": { "status": "SUPPORTED", "note": "dev.vodik7.atvtools, 100K+ downloads.", "evidence": ["atv-play"], "confidence": "high" },
+        "tellyscope": { "status": "SUPPORTED", "note": "app.tellyscope, 1K+ downloads; the same app with store updates.", "evidence": ["tel-play", "tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "di.updater",
+      "category": "distribution",
+      "name": "Update checks",
+      "summary": "How the app learns about a new version.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Opt-in on launch, plus a manual check in Settings.", "evidence": ["tv-readme"], "confidence": "high" },
+        "atvtools": { "status": "PARTIAL", "note": "Store updates; no in-app update check is documented.", "evidence": ["atv-site"], "confidence": "medium" },
+        "tellyscope": { "status": "PARTIAL", "note": "The GitHub build checks every 30 minutes; the Play build has no update check.", "evidence": ["tel-readme"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "di.beta",
+      "category": "distribution",
+      "name": "Public beta channel",
+      "summary": "Test builds published separately from stable.",
+      "values": {
+        "tv-tools": { "status": "SUPPORTED", "note": "Beta releases and a beta distribution workflow.", "evidence": ["tv-changelog"], "confidence": "high" },
+        "atvtools": { "status": "UNKNOWN", "note": "No public beta channel documented.", "evidence": ["atv-site"], "confidence": "low" },
+        "tellyscope": { "status": "SUPPORTED", "note": "Alpha builds install next to the stable app.", "evidence": ["tel-readme", "tel-changelog"], "confidence": "high" }
+      },
+      "verified": "2026-12-07"
+    }
+  ]
+}

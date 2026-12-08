@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings for the app manager and file manager upgrades (TV Tools 2.2). -->
+<resources>
+    <!-- App manager -->
+    <string name="manager_search_apps">搜索应用</string>
+    <string name="manager_no_matching_apps">没有匹配的应用</string>
+    <string name="manager_no_running_apps">没有正在运行的应用</string>
+    <string name="manager_show_all_apps">显示全部应用</string>
+    <plurals name="manager_apps_summary">
+        <item quantity="one">%1$d 个应用 · %2$s</item>
+        <item quantity="other">%1$d 个应用 · %2$s</item>
+    </plurals>
+
+    <!-- File manager -->
+    <string name="manager_search_files">搜索当前文件夹</string>
+    <string name="manager_no_matching_files">没有匹配的文件</string>
+    <plurals name="manager_files_summary">
+        <item quantity="one">%1$d 个项目 · %2$s</item>
+        <item quantity="other">%1$d 个项目 · %2$s</item>
+    </plurals>
+
+    <!-- Shared sorting controls -->
+    <string name="manager_sort_title">排序：%1$s</string>
+    <string name="manager_sort_by_name">名称</string>
+    <string name="manager_sort_by_size">大小</string>
+    <string name="manager_sort_by_updated">更新时间</string>
+    <string name="manager_sort_by_date">日期</string>
+</resources>

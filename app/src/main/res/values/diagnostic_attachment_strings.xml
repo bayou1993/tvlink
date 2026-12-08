@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostic_attachment_report_title">诊断报告</string>
+    <string name="diagnostic_attachment_local_help">分享前先检查报告和选好的文件。保存 ZIP 后，把它附到 GitHub issue 上。</string>
+    <string name="diagnostic_attachment_preview">报告预览</string>
+    <string name="diagnostic_attachment_report_unavailable">诊断报告加载失败。</string>
+    <string name="diagnostic_attachment_include_layout">包含遥控器布局</string>
+    <string name="diagnostic_attachment_files">附件</string>
+    <string name="diagnostic_attachment_limits">最多 5 个文件，单个 10 MB，总共 20 MB。</string>
+    <string name="diagnostic_attachment_remove">移除 %1$s</string>
+    <string name="diagnostic_attachment_add">添加附件</string>
+    <string name="diagnostic_attachment_working">正在准备报告…</string>
+    <string name="diagnostic_attachment_save">保存报告 ZIP</string>
+    <string name="diagnostic_attachment_open_issue">打开 GitHub 问题反馈</string>
+    <string name="diagnostic_attachment_limit_reached">报告最多包含 5 个附件。</string>
+    <string name="diagnostic_attachment_unavailable">部分选中的文件没能加上。</string>
+    <string name="diagnostic_attachment_prepare_failed">ZIP 打包失败。检查选中的文件和可用存储空间。</string>
+    <string name="diagnostic_attachment_too_large">某个附件超出了单文件或总大小限制。</string>
+    <string name="diagnostic_attachment_picker_failed">Android 打不开文件选择器。</string>
+    <string name="diagnostic_attachment_saved">报告 ZIP 已保存。把它附到 GitHub issue 上。</string>
+    <string name="diagnostic_attachment_save_failed">ZIP 保存失败。换个位置再试。</string>
+    <string name="diagnostic_attachment_unnamed">附件</string>
+    <string name="diagnostic_attachment_browser_failed">Android 打不开 GitHub。</string>
+    <string name="diagnostic_attachment_no_public_crash_details">没有可分享的崩溃详情。</string>
+</resources>

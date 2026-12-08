@@ -1,0 +1,1 @@
+2.2.6: translation fixes for German, Hindi, Russian, Marathi, French and Spanish, plus copy fixes. No functional changes.

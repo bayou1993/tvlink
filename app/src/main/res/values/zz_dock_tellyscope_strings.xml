@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Device dock destinations that have no shared string yet -->
+    <string name="dock_overview">概览</string>
+    <string name="dock_files">文件</string>
+</resources>

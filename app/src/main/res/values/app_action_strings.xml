@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_action_tv_target">电视：%1$s</string>
+    <string name="app_action_clear_data_effect">清除数据会移除应用在这台电视上的设置和已保存的数据。</string>
+    <string name="app_action_incomplete">%2$d 个应用中已完成 %1$d 个。</string>
+    <string name="apps_uninstalled_count">已卸载应用：%1$d 个</string>
+</resources>

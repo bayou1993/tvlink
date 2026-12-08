@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="qr-camera" path="share/qr-camera/" />
+    <cache-path name="screenshot-share" path="share/screenshot/" />
+    <cache-path name="backup-export" path="share/backup-export/" />
+    <files-path name="screenshots" path="screenshots/" />
+</paths>

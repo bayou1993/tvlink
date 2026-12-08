@@ -1,3 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TVLink</string>
+    <string name="app_name">TV Tools</string>
+    <string name="widget_description">电视的遥控器</string>
+
+    <!-- Now-playing widget -->
+    <string name="widget_now_playing_label">正在播放</string>
+    <string name="widget_now_playing_description">电视正在播放的内容，带播放控制</string>
+    <string name="now_playing_nothing">没有正在播放的内容</string>
+    <string name="now_playing_open_remote">点按打开遥控器</string>
+    <string name="now_playing_on_tv">电视正在播放</string>
+    <string name="now_playing_paused">已暂停</string>
+    <string name="now_playing_notification_idle">电视上没有媒体会话</string>
+
+    <!-- Media notification -->
+    <string name="media_previous">上一个</string>
+    <string name="media_play">播放</string>
+    <string name="media_pause">暂停</string>
+    <string name="media_next">下一个</string>
+    <string name="media_channel_name">电视播放</string>
+    <string name="media_channel_description">控制电视正在播放的内容</string>
 </resources>

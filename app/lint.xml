@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Marathi covers widgets and playback. Its remaining strings use English. -->
+    <issue id="MissingTranslation">
+        <ignore regexp=' is not translated in "mr" \(Marathi\)$' />
+    </issue>
+</lint>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_quick_looks">快捷外观</string>
+    <string name="appearance_forest_light">森林浅色</string>
+    <string name="appearance_cinema_blue">影院蓝</string>
+    <string name="appearance_oled_violet">OLED 紫</string>
+</resources>

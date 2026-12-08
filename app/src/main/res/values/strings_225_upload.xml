@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Upload destination picker -->
+    <string name="upload_destination_label">目标位置：%1$s</string>
+    <string name="upload_destination_change">更改位置</string>
+    <string name="upload_destination_title">上传到</string>
+    <string name="upload_destination_up">上一级</string>
+    <string name="upload_destination_new">新建文件夹</string>
+    <string name="upload_destination_create">创建</string>
+    <string name="upload_destination_use">使用此文件夹</string>
+    <string name="upload_destination_failed">无法列出文件夹：%1$s</string>
+    <string name="uploaded_to_path">已上传到 %1$s</string>
+</resources>

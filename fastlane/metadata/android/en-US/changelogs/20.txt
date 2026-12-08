@@ -1,0 +1,1 @@
+2.2.5: rebuilt dock with a notched Remote button, new pixel icon, uploads to any folder, remembered sorting, faster app list, TV tweaks, debloat and 12 themes.

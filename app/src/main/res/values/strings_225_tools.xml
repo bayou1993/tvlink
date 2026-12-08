@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 2.2.5 quick-grid tiles -->
+    <string name="tools_225_status_title">调节</string>
+    <string name="tools_225_status_subtitle">存储、内存、CPU 和网络一目了然</string>
+    <string name="tools_225_add_more">添加更多</string>
+    <string name="tools_225_add_more_hint">选择工具</string>
+</resources>

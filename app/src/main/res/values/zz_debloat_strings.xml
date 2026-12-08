@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Debloat & clean -->
+    <string name="debloat_title">预装精简与清理</string>
+    <string name="debloat_subtitle">电视清理指南与工具</string>
+    <string name="debloat_intro_title">预装精简是独立的一件事</string>
+    <string name="debloat_intro_body">给电视选一份内置的 CleanYourTV 清单，然后只停用你挑中的包。改动可逆，永远不会卸载任何东西。预装精简仍可能弄坏电视功能，应用前先过一遍清单。</string>
+    <string name="debloat_links_title">值得看看的项目</string>
+    <string name="debloat_official_title">CleanYourTV（官方）</string>
+    <string name="debloat_official_desc">指南、包清单和脚本 — 官方没有发布 APK。</string>
+    <string name="debloat_app_title">CleanYourTV 应用（社区版，MIT）</string>
+    <string name="debloat_app_desc">另一位开发者的可安装 Android 应用，在 F-Droid 上。</string>
+    <string name="debloat_tellyscope_title">Tellyscope</string>
+    <string name="debloat_tellyscope_desc">另一款自带预装精简的工具（GPL-3.0，独立应用）。</string>
+    <string name="debloat_link_error">打不开链接。确认装了浏览器。</string>
+    <string name="debloat_safety_title">谨慎操作</string>
+    <string name="debloat_safety_body">只停用你认识的包。停错包可能弄坏电视功能，下面的历史记录是最简单的撤销方式。</string>
+    <string name="debloat_safety_restore">想恢复单个包，在电视上运行：</string>
+    <string name="debloat_restore_command">pm enable &lt;package&gt;</string>
+
+    <!-- Debloat lists and safety -->
+    <string name="debloat_detected_title">检测到的电视</string>
+    <string name="debloat_device_line">%1$s · %2$s</string>
+    <string name="debloat_unknown">未知</string>
+    <string name="debloat_profile_line">清单：%1$s</string>
+    <string name="debloat_profile_meta">%1$s · %2$s</string>
+    <string name="debloat_profile_unmatched">没找到完全匹配的项。停用之前，自己选一份最接近的清单。</string>
+    <string name="debloat_change_list">换清单</string>
+    <string name="debloat_choose_tv">选择你的电视</string>
+    <string name="debloat_no_tv">先连接电视</string>
+    <string name="debloat_no_tv_body">这个工具通过 ADB 读取已安装的包。先连上电视，再回到这里。</string>
+    <string name="debloat_load_failed">读取电视信息失败：%1$s</string>
+    <string name="debloat_index_empty">内置清单目录是空的。</string>
+    <string name="debloat_profile_load_failed">加载那份清单失败：%1$s</string>
+    <string name="debloat_summary">已装 %1$d · 已停用 %2$d · 选中 %3$d</string>
+    <string name="debloat_select_all">全选</string>
+    <string name="debloat_clear_selection">清空</string>
+    <string name="debloat_refresh">刷新</string>
+    <string name="debloat_group_other">其他包</string>
+    <string name="debloat_group_select">选中整组</string>
+    <string name="debloat_entries_empty">这份清单没有可用的包名。</string>
+    <string name="debloat_already_off">已停用</string>
+    <string name="debloat_not_installed">未安装</string>
+    <string name="debloat_row_toggle">选中 %1$s</string>
+    <string name="debloat_risk_caution">注意</string>
+    <string name="debloat_risk_protected">受保护</string>
+    <string name="debloat_risk_home">桌面</string>
+    <string name="debloat_reason_safe">停用它很安全，随时可以重新启用。</string>
+    <string name="debloat_reason_caution">这像是设置、输入、遥控、声音或桌面组件。先确认你是否需要它。</string>
+    <string name="debloat_reason_core">Android 核心包。TV Tools 在这里不会停用它；真要用，去应用标签页手动操作。</string>
+    <string name="debloat_reason_home">桌面启动器。TV Tools 在这里不会停用它；真要用，去应用标签页手动操作。</string>
+    <string name="debloat_reason_home_live">这是电视当前的桌面应用。停用它，电视就没有启动器了。</string>
+    <string name="debloat_disable">停用 %1$d 个应用</string>
+    <string name="debloat_cancel_work">取消</string>
+    <string name="debloat_progress">%1$d / %2$d</string>
+    <string name="debloat_confirm_title">停用这些应用？</string>
+    <string name="debloat_confirm_body">将停用 %1$d 个包。不会卸载任何东西，每步改动都能在这个页面撤销。</string>
+    <string name="debloat_confirm_more">以及另外 %1$d 个</string>
+    <string name="debloat_confirm_warning">只停用你认识的包。恢复之前，电视可能会缺一些功能。</string>
+    <string name="debloat_disable_none">没有选中可安全停用的已装包。</string>
+    <string name="debloat_disable_result">已停用 %1$d，失败 %2$d</string>
+    <string name="debloat_enable_result">已重新启用 %1$d，失败 %2$d</string>
+    <string name="debloat_undo_none">没有可撤销的成功改动。</string>
+    <string name="debloat_restore_none">没有可恢复的内容。</string>
+    <string name="debloat_not_disabled">那个包现在没有被停用。</string>
+    <string name="debloat_cancelled">已取消。</string>
+    <string name="debloat_history_title">最近的改动</string>
+    <string name="debloat_history_empty">还没有改动。</string>
+    <string name="debloat_action_disabled">已停用</string>
+    <string name="debloat_action_enabled">已重新启用</string>
+    <string name="debloat_history_failed">失败</string>
+    <string name="debloat_undo_last">撤销上一步</string>
+    <string name="debloat_restore_all">全部恢复</string>
+    <string name="debloat_picker_title">选择预装精简清单</string>
+    <string name="debloat_profile_search">搜索电视型号或品牌</string>
+
+    <!-- Onboarding success step -->
+    <string name="setup_debloat">给电视做预装精简和清理</string>
+
+    <!-- Settings entry -->
+    <string name="settings_device_access">设备访问</string>
+    <string name="settings_device_access_summary">这台手机的 ADB 密钥，以及如何撤销</string>
+
+    <!-- Device access screen -->
+    <string name="access_title">设备访问</string>
+    <string name="access_identity_title">这台手机的 ADB 身份</string>
+    <string name="access_identity_body">这个指纹标识存在本手机上的 ADB 密钥。这台手机第一次连接时，电视会弹出授权提示。</string>
+    <string name="access_fingerprint_label">密钥指纹（SHA-256）</string>
+    <string name="access_fingerprint_loading">正在读取 ADB 身份…</string>
+    <string name="access_copied">指纹已复制</string>
+    <string name="access_connection_title">当前连接</string>
+    <string name="access_endpoint_label">端点</string>
+    <string name="access_endpoint_none">没有连接电视</string>
+    <string name="access_status_label">状态</string>
+    <string name="access_status_connected">已连接</string>
+    <string name="access_status_not_connected">未连接</string>
+    <string name="access_revoke_title">如果出现了不认识的设备</string>
+    <string name="access_revoke_body">在电视上打开 设置 → 系统 → 开发者选项 → 撤销 USB 调试授权（措辞可能不同）。然后重新连接，只允许来自这台手机的提示。</string>
+    <string name="access_one_client">很多电视同时只允许一个 ADB 客户端 — 先断开其他电脑。</string>
+</resources>

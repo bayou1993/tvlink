@@ -1,0 +1,29 @@
+name: Publish stable APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing stable tag, such as v2.0.0
+        required: true
+        type: string
+      source_sha:
+        description: Full main commit SHA used to build the signed APK
+        required: true
+        type: string
+      staging_release_id:
+        description: ID of the dedicated draft holding the signed APK and notes
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    uses: ./.github/workflows/release-android.yml
+    with:
+      channel: stable
+      tag: ${{ inputs.tag }}
+      source_sha: ${{ inputs.source_sha }}
+      staging_release_id: ${{ inputs.staging_release_id }}

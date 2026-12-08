@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Launchers screen -->
+    <string name="launchers_225_title">启动器</string>
+    <string name="launchers_225_tool_subtitle">给电视选一个更清爽的主屏幕</string>
+    <string name="launchers_225_intro">这是电视开机进入的界面。先在电视上安装启动器，再到电视的主屏幕设置里选择它。</string>
+    <string name="launchers_225_current_home">当前主屏幕</string>
+    <string name="launchers_225_checking">正在检查电视…</string>
+    <string name="launchers_225_current_unknown">无法读取主屏幕应用。电视连上了吗？</string>
+    <string name="launchers_225_read_failed">读取失败：%1$s</string>
+    <string name="launchers_225_change_home">如何更换</string>
+    <string name="launchers_225_home_settings_opened">已在电视上打开主屏幕设置</string>
+    <string name="launchers_225_home_settings_failed">无法在这台电视上打开主屏幕设置</string>
+    <string name="launchers_225_warning">部分运营商机顶盒重启后会恢复自带的启动器。更换主屏幕应用还可能影响语音搜索和遥控器上的 Home 键。</string>
+    <string name="launchers_225_kind_launcher">电视启动器</string>
+    <string name="launchers_225_kind_companion">手机应用</string>
+    <string name="launchers_225_installed">已安装</string>
+    <string name="launchers_225_current">当前</string>
+    <string name="launchers_225_installed_tv">已安装在这台电视上</string>
+    <string name="launchers_225_installed_phone">已安装在这台手机上</string>
+    <string name="launchers_225_open_page">打开官方页面</string>
+    <string name="launchers_225_install_tv_hint">先下载到这台手机，再用「安装」把它装到电视上。</string>
+    <string name="launchers_225_install_phone_hint">把它装到手机上；它会替你更换电视的主屏幕。</string>
+    <string name="launchers_225_source_play">Google Play</string>
+    <string name="launchers_225_source_github">GitHub</string>
+    <string name="launchers_225_source_fdroid">F-Droid</string>
+    <string name="launchers_225_projectivy_description">无广告、高度可定制的主屏幕，支持分类、壁纸和家长控制。免费，另有可选的付费升级。</string>
+    <string name="launchers_225_tvos_description">tvOS 风格的主屏幕，带液态玻璃 Dock、小组件和内置预装精简功能。Apache-2.0 许可，维护活跃。</string>
+    <string name="launchers_225_cleanyourtv_description">Gathin 开发的极简 Apple TV 风格主屏幕，由 CleanYourTV 应用安装。资源占用低，这台电视上已在运行。</string>
+</resources>

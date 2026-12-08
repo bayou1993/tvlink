@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Device-status screen (dock destination) -->
+    <string name="tweaks_225_device_status">设备状态</string>
+    <string name="tweaks_225_section">调节</string>
+    <string name="tweaks_225_ram">RAM</string>
+</resources>

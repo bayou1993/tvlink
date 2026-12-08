@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="updates_beta_app_name">TV Tools 测试版</string>
+    <string name="updates_title">应用更新</string>
+    <string name="updates_row_summary">到 GitHub 检查新版本</string>
+    <string name="updates_installed">已安装 · %1$s</string>
+    <string name="updates_beta_channel">Beta 通道</string>
+    <string name="updates_stable_channel">稳定版通道</string>
+    <string name="updates_github_explanation">按所选通道到 GitHub 检查更新。选中更新后才开始下载。</string>
+    <string name="updates_unavailable">这个构建不支持应用内更新。</string>
+    <string name="updates_check">检查更新</string>
+    <string name="updates_checking">正在检查 GitHub</string>
+    <string name="updates_current">已是最新版本</string>
+    <string name="updates_check_again">再查一次</string>
+    <string name="updates_available">有可用更新</string>
+    <string name="updates_download">下载 · %1$s</string>
+    <string name="updates_downloading">正在下载更新</string>
+    <string name="updates_progress">%1$s / %2$s</string>
+    <string name="updates_ready">可以安装了</string>
+    <string name="updates_ready_summary">下载已通过校验。Android 会请你确认安装。</string>
+    <string name="updates_install">安装更新</string>
+    <string name="updates_failed">更新没能完成</string>
+    <string name="updates_try_again">重试</string>
+    <string name="updates_permission_title">允许本应用安装更新</string>
+    <string name="updates_permission_body">到 Android 设置里允许 TV Tools 安装应用，然后回到这里再点一次安装更新。</string>
+    <string name="updates_open_settings">打开 Android 设置</string>
+    <string name="updates_view_release">在 GitHub 查看版本</string>
+    <string name="updates_open_failure">Android 打不开这个操作。</string>
+    <string name="updates_network_error">连不上 GitHub。检查网络后重试。</string>
+    <string name="updates_metadata_error">更新信息不完整或有误。稍后再试。</string>
+    <string name="updates_storage_error">更新没能保存。检查存储空间后重试。</string>
+    <string name="updates_integrity_error">下载的文件校验失败。重新下载更新。</string>
+</resources>

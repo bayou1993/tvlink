@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_nav_preview">导航键预览</string>
+    <string name="remote_nav_key_height">导航键高度</string>
+    <string name="remote_nav_key_spacing">导航键间距</string>
+    <string name="remote_other_key_columns">其他按键列数</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_app_language">语言</string>
+    <string name="settings_system_default">跟随系统</string>
+    <string name="settings_accessibility">无障碍</string>
+    <string name="settings_advanced">高级</string>
+    <string name="settings_appearance_advanced_summary">主题色、启动器图标、儿童主题与电视外观</string>
+    <string name="settings_accessibility_advanced_summary">显示密度、高对比度与色觉辅助设置</string>
+    <string name="settings_remote_advanced_summary">反馈、访客模式、悬浮遥控器与媒体通知</string>
+    <string name="settings_maintenance_advanced_summary">截图、性能与诊断</string>
+    <string name="settings_open_setup">电视设置向导</string>
+    <string name="settings_remote_style">遥控器样式</string>
+    <string name="settings_app_version">TV Tools · v%1$s</string>
+    <string name="settings_text_size_percent">%1$d%%</string>
+    <string name="settings_tv_icon">电视</string>
+    <string name="settings_haptic_strength">振动强度</string>
+    <string name="settings_expand">展开</string>
+    <string name="settings_collapse">收起</string>
+</resources>

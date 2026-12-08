@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_attachment_contents">布局文件包含按键大小、显示的分区和快捷按键顺序。</string>
+    <string name="remote_attachment_save_file">导出布局文件</string>
+    <string name="remote_attachment_add_to_report">附加到报告</string>
+    <string name="remote_attachment_draft_note">附加后会关闭编辑器。想应用到这台电视，请用保存。</string>
+    <string name="remote_attachment_saved">布局文件已保存。</string>
+    <string name="remote_attachment_save_failed">布局文件保存失败。</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- First-run customisation step -->
+    <string name="setup_225_customise_title">打造你的风格</string>
+    <string name="setup_225_customise_body">现在选一个主题和强调色，之后都可以在设置里改。</string>
+    <string name="setup_225_haptics">触感反馈</string>
+    <string name="setup_225_haptics_body">按键和按钮时震动</string>
+    <string name="setup_225_reduced_motion">减弱动效</string>
+    <string name="setup_225_reduced_motion_body">按压不缩放、无弹性动效</string>
+</resources>

@@ -1,0 +1,78 @@
+# TV Tools, atvTools and Tellyscope compared
+
+A checked comparison of three Android TV toolboxes that talk to a TV over ADB. Every row is backed by the project's own documentation, store listing or source tree. The dataset behind this page is [docs/comparison/data.json](comparison/data.json); the page itself is generated, so edits belong in the dataset or in `scripts/comparison/comparison.md.tmpl`.
+
+This is a documentation project, not a scoreboard. The apps overlap, but they are built around different ideas: TV Tools around the whole phone-to-TV workflow, atvTools around a polished cross-platform client, and Tellyscope around a cautious debloat-first workflow. A higher number of `Yes` cells does not make an app better.
+
+## How to read this comparison
+
+| Indicator | Meaning |
+| --- | --- |
+| {{SYM_SUPPORTED}} Yes | The project documents the feature for the editions listed. |
+| {{SYM_PARTIAL}} Partial | The feature exists with a real limitation: another platform, a narrower scope, or a step the user must take. |
+| {{SYM_PREMIUM}} Paid | The feature needs a paid unlock or purchase. |
+| {{SYM_UNSUPPORTED}} No | The project's documentation or listing establishes that it does not offer this. |
+| {{SYM_UNKNOWN}} Unknown | Public documentation did not cover it. This is not evidence that the feature is missing. |
+| {{SYM_NA}} n/a | The row does not apply to that app. |
+
+Rules used throughout:
+
+- Documentation silence is recorded as `Unknown`, never as `No`.
+- A feature available on only one of an app's platforms is `Partial`, with the restriction named in the note.
+- Pricing claims include the restrictions that come with them.
+- No app was installed on a TV for this comparison, so no claim is made about speed, stability or device compatibility beyond what each project documents.
+
+## The three apps
+
+{{APP_TABLE}}
+
+## What each one is good at
+
+**TV Tools.** The widest workflow coverage of the three. Rooms and TV groups, scheduled Wake-on-LAN, connection diagnostics, a remote layout editor with per-TV looks, interactive H.264 mirroring, detailed install progress, app and data backups, debloat with history and restore, and maintenance tools such as Private DNS, faster animations and cache clearing. Android only, no ads, MIT licensed, and distributed as a signed APK on GitHub. Version 2.2.6 is a translation and documentation release; the feature work landed in 2.2.5.
+
+**atvTools.** The only one with a native iOS app, which matters if the phone is an iPhone. Same core feature set on both platforms, with Android ahead on gamepad remapping, floating remote, widgets and HDMI input. Its debloat path is the shell plus app management rather than curated lists, and it offers uninstall as well as disable, including for pre-installed apps. Android is free with ads and an optional premium unlock; iOS is a one-time $0.99 purchase. Closed source.
+
+**Tellyscope.** The most safety-focused debloat workflow: 330+ per-model lists adapted from CleanYourTV, disable-only for built-in apps, a protected list that cannot be overridden, dependency warnings taken from the list data, per-TV history with undo, and a one-tap reset. It also covers installs from APK and bundles, file transfer, a remote with touchpad, pointer and gamepad modes, per-app monitoring and ADB access management. Free, GPL-3.0, Android only, under 5 MB.
+
+## Features by area
+
+{{CATEGORY_TABLES}}
+
+## Which one fits
+
+- **You want one app for everything, on Android, with no ads.** TV Tools. Rooms, scheduled wake, mirroring, backups and maintenance are in the same place, and the source is MIT.
+- **You use an iPhone or iPad.** atvTools. It is the only native iOS option here, and the $0.99 price is a one-time purchase rather than a subscription.
+- **You mainly want to debloat, carefully, and be able to undo it.** Tellyscope. Its safety model is the most explicit of the three, and it is the smallest download.
+- **You want to audit or fork the app.** TV Tools (MIT) and Tellyscope (GPL-3.0) are both open source; atvTools is not.
+
+## Methodology and limits
+
+The comparison was assembled on {{DATE}} from primary sources: each project's README and changelog at the reviewed version, the official atvTools site and privacy policy, the Google Play and App Store listings, the tagged TV Tools source tree, and the Tellyscope list repository. The reviewed versions are TV Tools {{TV_VERSION}}, atvTools {{ATV_VERSION}} and Tellyscope {{TEL_VERSION}}.
+
+Known limits:
+
+- No app was installed or run against a TV for this comparison. Anything about real-device behaviour, performance or compatibility is out of scope.
+- Closed-source atvTools can only be assessed from its public documentation and store listing. Undocumented behaviour stays `Unknown`.
+- Tellyscope is a young project with a fast release cadence, so its rows can age quickly. The reviewed version and date are recorded with every row.
+- Two store-listing details changed while this comparison was assembled: the App Store now lists atvTools iOS 1.7.1 and requires iOS 15 or later, and it says the iPad app is not verified for macOS. The atvTools site still advertises Mac and Apple Vision support, so the App Store listing is used for the platform row and the difference is noted.
+- Store listings change without notice. Where a listing and a developer's own documentation differ, both are described rather than one being chosen: Tellyscope's README says 330+ debloat lists and eight languages, while its Play listing says 450+ and six; atvTools' site claims Mac and Vision support that its App Store listing does not show.
+
+## Licensing and attribution
+
+TV Tools is MIT licensed. Tellyscope is GPL-3.0; its debloat data repository, [tellyscope-devices](https://github.com/man15h/tellyscope-devices), is MIT and documents that its lists derive from [CleanYourTV](https://github.com/Gathin23/cleanyourtv) (MIT). TV Tools also vendors CleanYourTV lists and keeps the MIT notice in `app/src/main/assets/debloat/ATTRIBUTION.txt`. atvTools is closed source, and no redistribution licence was found for its site icon, so this comparison names it in text rather than reproducing its artwork.
+
+## Corrections
+
+If a row is wrong, out of date, or unfair to a project, please [open an issue](https://github.com/Avithegod2010/TV-Tools/issues) with the source that shows the correct behaviour. Corrections are applied to `docs/comparison/data.json` and everything else is regenerated from it.
+
+## Totals
+
+{{TOTALS}}
+
+## Sources
+
+{{SOURCES}}
+
+## Maintaining this page
+
+Every table and graphic is generated. To correct a row, edit `docs/comparison/data.json` and run `python scripts/comparison/generate.py`. To change the narrative, edit `scripts/comparison/comparison.md.tmpl` or `scripts/comparison/readme-section.md.tmpl`. The step-by-step guide, including how to add a source or bump a version, is in [docs/comparison/README.md](comparison/README.md).

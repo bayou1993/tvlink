@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="startup_update_description">版本 %1$s 已可下载。</string>
+    <string name="startup_update_view">查看更新</string>
+    <string name="startup_update_dismiss">忽略更新提示</string>
+</resources>

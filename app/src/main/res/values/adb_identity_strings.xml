@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adb_identity_unavailable">TV Tools 打不开保存的电视身份。解锁手机再试一次，还是不行就联系支持。</string>
+</resources>

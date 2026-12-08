@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_menu_app">应用</string>
+    <string name="home_menu_tvs">电视操作</string>
+    <string name="home_menu_network">网络工具</string>
+    <string name="home_menu_expanded">菜单已展开</string>
+    <string name="home_menu_collapsed">菜单已收起</string>
+    <string name="home_preview_title">首页电视预览</string>
+    <string name="home_preview_description">为置顶或上次连接的电视显示屏幕预览。</string>
+</resources>

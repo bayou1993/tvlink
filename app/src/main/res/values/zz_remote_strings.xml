@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Remote feedback previews (Settings → Remote → Advanced) -->
+    <string name="remote_preview_key_sound">试听按键音</string>
+    <string name="remote_test_vibration">测试振动</string>
+    <string name="remote_preview_hint">两个预览都用上面设置的音效包、强度、音量和触感等级，让你听到、感到的和遥控器按键完全一致。</string>
+    <string name="remote_preview_sound_volume_zero">音量是 0。调高才能听到按键音。</string>
+
+    <!-- Remote tips -->
+    <string name="remote_tips_button">遥控器技巧</string>
+    <string name="remote_tips_title">遥控器技巧</string>
+    <string name="remote_tips_repeat">按住方向键或音量键可连续重复。</string>
+    <string name="remote_tips_modes">在顶部切换方向键、触控、游戏和手势模式。</string>
+    <string name="remote_tips_layout">点「布局」可为这台电视选列数、方向键大小和要隐藏的分区。</string>
+    <string name="remote_tips_quick_keys">用快捷栏上的「编辑」添加、排序或移除快捷键。</string>
+    <string name="remote_tips_dismiss">知道了</string>
+
+    <!-- No device session -->
+    <string name="remote_no_session_title">未连接电视</string>
+    <string name="remote_no_session_message">从首页标签连接一台电视，再重新打开遥控器。此时按的键不会送到电视。</string>
+</resources>

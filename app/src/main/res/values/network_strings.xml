@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_default_tv_name">Android TV</string>
+    <string name="network_busy">已有一个电视连接在进行中。</string>
+    <string name="network_pairing_rejected">电视拒绝了配对。</string>
+    <string name="network_changed">网络或当前连接变了。重试一下。</string>
+    <string name="network_handshake_timeout">电视没能在限时内完成连接。检查电视上的调试提示，再试一次。</string>
+    <string name="network_tv_unreachable">连不上电视。确认电视处于唤醒状态且已开启调试。</string>
+    <string name="network_no_session">没有进行中的电视连接。</string>
+    <string name="network_stream_timeout">电视不再响应。重新连接后再试。</string>
+    <string name="network_command_timeout">电视命令在 %1$d 秒后超时。</string>
+    <string name="network_no_lan">让手机和电视连同一个 Wi-Fi 或局域网。</string>
+    <string name="network_reconnecting">正在重新连接电视…</string>
+    <string name="network_reconnect">重新连接</string>
+    <string name="network_reconnected">已重新连接电视</string>
+    <string name="network_authorization_needed">查看电视上的调试授权。你可以在首页选中这台电视来授权或配对。</string>
+    <string name="network_tv_disconnected">电视连接断了。</string>
+    <string name="network_map_adb_tv">Android TV / ADB</string>
+    <string name="network_map_adb_connect">网络 ADB · 点按连接</string>
+    <string name="network_map_emulator">Android TV / 模拟器</string>
+    <string name="network_map_adb_open">ADB 端口开放</string>
+    <string name="network_map_cast_device">Chromecast / Google TV</string>
+    <string name="network_map_cast_open">Cast 端口开放</string>
+    <string name="network_map_airplay_device">AirPlay 设备</string>
+    <string name="network_map_airplay_open">AirPlay 端口开放</string>
+    <string name="network_map_printer">打印机</string>
+    <string name="network_map_print_open">JetDirect 端口开放</string>
+    <string name="network_map_ssh_host">SSH 主机</string>
+    <string name="network_map_ssh_open">22 端口开放</string>
+    <string name="network_map_web_device">Web 设备</string>
+    <string name="network_map_web_open">HTTP(S) 开放</string>
+    <string name="network_map_device">设备</string>
+    <string name="network_map_ports_open">开放端口</string>
+</resources>

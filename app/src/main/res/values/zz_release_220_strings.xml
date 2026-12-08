@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- In-app release highlights for 2.2.0 -->
+    <string name="about_note_220_looks">十二款外观，包括纸白</string>
+    <string name="about_note_220_looks_detail">纯白、浅色、深色、AMOLED、沙色、玫瑰、海洋之夜和石墨配色，带强调色，选之前可实时预览。</string>
+    <string name="about_note_220_settings">设置更清爽</string>
+    <string name="about_note_220_settings_detail">分组卡片、可展开的详情，分区不再互相重叠。快速换外观和显示选项更好找。</string>
+    <string name="about_note_220_remote">更顺手的遥控器</string>
+    <string name="about_note_220_remote_detail">所有按键都在一屏里，不用滚动；自定义应用磁贴一键启动任意电视应用。</string>
+    <string name="about_note_220_tweaks">电视调节</string>
+    <string name="about_note_220_tweaks_detail">用私有 DNS 去广告、加快动画、清理所有应用缓存、截图，全部在手机上完成。</string>
+    <string name="about_note_220_lists">预装精简清单，你来掌控</string>
+    <string name="about_note_220_lists_detail">保留内置的 CleanYourTV 清单，或让应用指向你自己的 HTTPS 文件夹（含 index.json 和文本清单）。</string>
+    <string name="about_note_220_speed">更快的设备信息</string>
+    <string name="about_note_220_speed_detail">统计信息一次 ADB 往返即可加载，首页整页滚动，没有够不到的内容。</string>
+</resources>

@@ -1,7 +1,26 @@
+# Gradle / Android
 .gradle/
-.kotlin/
 build/
+app/build/
 local.properties
-.idea/
 *.iml
+.idea/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing (never commit!)
+*.keystore
+*.jks
+keystore.properties
+signing.properties
+
+# Build outputs
+dist/
+build-log.txt
+
+# OS / editor
 .DS_Store
+Thumbs.db
+*.log

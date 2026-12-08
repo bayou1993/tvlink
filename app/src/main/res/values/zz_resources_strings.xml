@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="resources_storage">内部存储</string>
+    <string name="resources_used">%1$s / %2$s 已用</string>
+    <string name="resources_free">剩余 %1$s</string>
+    <string name="resources_cpu">CPU</string>
+    <string name="resources_memory">内存</string>
+    <string name="resources_network">网络</string>
+</resources>
