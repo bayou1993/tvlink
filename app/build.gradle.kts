@@ -116,7 +116,7 @@ dependencies {
     implementation("com.github.mwiede:jsch:2.28.8")
     implementation("com.google.zxing:core:3.5.4")
     implementation("org.nanohttpd:nanohttpd:2.3.1")
-    implementation("com.google.code.gson:gson:2.11.0")
+    implementation("com.google.code.gson:gson:2.15.0")
 
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
