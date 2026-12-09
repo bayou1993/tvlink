@@ -207,8 +207,8 @@ paths = [
   # Translation resources contain no secrets and trip the generic keyword rule.
   '''(^|/)res/values[^/]*/[^/]*\.xml$''',
   # Bundled CleanYourTV (MIT) list data describes keys in prose; no credentials.
-  '''app/src/main/assets/debloat/index\.json$''',
-  '''app/src/main/assets/debloat/lists/.*''',
+  '''(^|/)assets/debloat/index\.json$''',
+  '''(^|/)assets/debloat/lists/.*''',
   # Template files ship placeholders by definition (e.g. .env.example,
   # keystore.properties.example, tdlib.secrets.example.json).
   '''(?i)(?:^|/)[^/]*\.(?:example|sample|template)(?:\.[A-Za-z0-9]+)?$''',

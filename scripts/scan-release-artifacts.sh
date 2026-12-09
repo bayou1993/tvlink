@@ -27,10 +27,11 @@ if [ ! -f "$GITLEAKS_CONFIG" ]; then
 fi
 
 # Shapes that should never ship inside a binary artifact.
-FAIL_PATTERNS='(pplx-[A-Za-z0-9]{40,}|sk-ant-[A-Za-z0-9_-]{80,}|tvly-[A-Za-z0-9]{32,}|exa_[A-Za-z0-9]{32,}|fc-[A-Za-z0-9]{32,}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{82}|[0-9]{8,10}:[A-Za-z0-9_-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY-----)'
+FAIL_PATTERNS='(pplx-[A-Za-z0-9]{40,}|sk-ant-[A-Za-z0-9_-]{80,}|tvly-[A-Za-z0-9]{32,}|exa_[A-Za-z0-9]{32,}|fc-[A-Za-z0-9]{32,}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{82}|[0-9]{8,10}:[A-Za-z0-9_-]{35})'
 
 # Shapes that are often legitimate in a shipped app but worth a human look.
-WARN_PATTERNS='(AIza[0-9A-Za-z_-]{35}|sk-[A-Za-z0-9]{32,})'
+# PEM headers appear in every dex (crypto library constants), so they warn.
+WARN_PATTERNS='(AIza[0-9A-Za-z_-]{35}|sk-[A-Za-z0-9]{32,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)'
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
